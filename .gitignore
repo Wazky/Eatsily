@@ -1,2 +1,6 @@
 # Compiled files
 **/target/
+/backend/servers/
+
+# IDE / tooling
+.idea/
