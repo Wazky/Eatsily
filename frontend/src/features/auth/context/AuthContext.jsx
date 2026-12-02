@@ -1,5 +1,5 @@
 import { useContext, createContext, useState, useEffect } from "react";
-import useAuth from "../hooks/auth/useAuth";
+import useAuth from "../hooks/useAuth";
 
 // Create the AuthContext
 const AuthContext = createContext(null);

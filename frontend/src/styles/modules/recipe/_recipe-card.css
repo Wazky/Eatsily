@@ -1,6 +1,6 @@
 .recipe-card {
     background: var(--text-500);
-    border: 1px solid var(--text-400);
+    border: 2px solid var(--text-500);
     border-radius: 8px;
     overflow: hidden;
     cursor: pointer;
@@ -13,6 +13,13 @@
 .recipe-card:hover {
     border-color: var(--secondary-400);
     transform: translateY(-2px);
+}
+
+/* Private recipe: darker warm grey (cream shade + grey-blue) to tell it apart from the
+   cream public cards without standing out too much */
+.recipe-card--private {
+    background: color-mix(in srgb, var(--text-400) 60%, var(--primary-200));
+    border-color: #000000;
 }
 
 .recipe-card:focus {
@@ -51,6 +58,7 @@
     top: 10px;
     left: 10px;
     display: flex;
+    align-items: center;
     gap: 6px;
     flex-wrap: wrap;
 }
@@ -69,11 +77,6 @@
     color: var(--text-500)
 }
 
-.badge-private {
-    background: var(--primary-900);
-    color: var(--text-300);
-}
-
 
 .badge--difficulty-easy   { background: #2d6a4f; color: #d8f3e3; }
 .badge--difficulty-medium { background: #b5850a; color: #fff8e1; }
@@ -84,6 +87,53 @@
     top: 8px;
     right: 8px;
     z-index: 10;
+}
+
+/* Private indicator (image, bottom-left): lock icon only, with a hover tooltip
+   (same style as ingredient notes) */
+.recipe-card__private-indicator {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 5;
+    display: inline-flex;
+    color: #000000;
+    font-size: 30px;
+    line-height: 1;
+}
+
+/* Light halo only on the icon so it stays readable over any photo (not applied to the tooltip) */
+.recipe-card__private-indicator > i {
+    filter: drop-shadow(0 0 1px var(--text-500)) drop-shadow(0 0 2px var(--text-500));
+}
+
+/* Tooltip opens upwards: the image clips anything below its bottom edge */
+.recipe-card__private-tooltip {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 8px);
+    background: var(--primary-600);
+    color: var(--text-500);
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.4;
+    padding: 6px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.recipe-card__private-indicator:hover .recipe-card__private-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
 /* Body  */
@@ -114,16 +164,49 @@
     overflow: hidden;
 }
 
-/* Meta row */
+/* Details: metadata (left) | allergens (right) */
 
-.recipe-card__meta {
+.recipe-card__details {
     display: flex;
     align-items: center;
-    gap: 14px;
-    font-size: 12px;
-    color: var(--primary-400);
+    gap: 16px;
     border-top: 1px solid var(--primary-500);
     padding: 10px 0;
+}
+
+.recipe-card__meta {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--primary-400);
+}
+
+.recipe-card__meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 0;
+}
+
+/* "·" separator between items of the same group */
+.recipe-card__meta-row .meta-item + .meta-item::before {
+    content: "·";
+    margin: 0 8px;
+    color: var(--primary-300);
+}
+
+.recipe-card__allergens {
+    flex-shrink: 0;
+    padding-left: 16px;
+    border-left: 1px solid var(--primary-200);
+}
+
+/* Single row: max={4} in RecipeCard caps the slots, so it never needs to wrap */
+.recipe-card__allergens .allergen-icons {
+    flex-wrap: nowrap;
 }
 
 .meta-item {
@@ -151,6 +234,7 @@
 .recipe-card__author {
     display: flex;
     align-items: center;
+    margin-left: auto;
     gap: 6px;
     font-size: 12px;
     color: var(--primary-500);

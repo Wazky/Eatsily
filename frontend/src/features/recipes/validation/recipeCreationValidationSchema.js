@@ -3,9 +3,8 @@ import  { recipeTitleValidationRules } from "./fields/title";
 import  { recipeServingsValidationRules } from "./fields/servings";
 import  { recipeIngredientsValidationRules } from "./fields/ingredients";
 import  { recipeStepsValidationRules } from "./fields/steps";
-import { recipePreparationTimeValidationRules } from "./fields/preparationTime";
 
-// Step 0: Locale Selection 
+// Step 0: Locale Selection
 export const recipeCreationStep0ValidationSchema = {
     locale: recipeLocaleValidationRules
 }
@@ -13,9 +12,7 @@ export const recipeCreationStep0ValidationSchema = {
 // Step 1: Basic Info
 export const recipeCreationStep1ValidationSchema = {
     title: recipeTitleValidationRules,
-    servings: recipeServingsValidationRules,
-    preparationTime: recipePreparationTimeValidationRules
-
+    servings: recipeServingsValidationRules
 };
 
 // Step 2: Ingredients  

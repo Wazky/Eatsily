@@ -1,0 +1,153 @@
+/* ---------- Overlay ---------- */
+.aa-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+    padding: 1rem;
+    animation: aa-modal-fade 0.18s ease-out;
+}
+
+/* ---------- Card ---------- */
+.aa-modal {
+    position: relative;
+    background: var(--accent-400);
+    color: #1f2937;
+    border-radius: 1rem;
+    max-width: 460px;
+    width: 100%;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow:
+            0 20px 60px rgba(0, 0, 0, 0.25),
+            0 4px 12px rgba(0, 0, 0, 0.08);
+    animation: aa-modal-scale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fine top-border accent by variant */
+.aa-modal--danger  { border-top: 3px solid var(--text-500); }
+.aa-modal--warning { border-top: 3px solid var(--text-500); }   /* Retomar color amarillo anterior */
+.aa-modal--primary { border-top: 3px solid var(--accent-500); }
+.aa-modal--info    { border-top: 3px solid var(--primary-500); }
+
+/* ---------- Close button ---------- */
+.aa-modal__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.15s, color 0.15s;
+    z-index: 2;
+}
+.aa-modal__close:hover {
+    background: #f3f4f6;
+    color: #111827;
+}
+
+/* ---------- Circular icon on top ---------- */
+.aa-modal__icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 2rem auto 1rem;
+    font-size: 1.7rem;
+}
+.aa-modal__icon--danger  { background: var(--text-400); color: var(--primary-500); }
+.aa-modal__icon--warning { background: var(--text-400); color: var(--primary-500); }
+.aa-modal__icon--primary { background: var(--text-400); color: var(--primary-500); }
+.aa-modal__icon--info    { background: var(--primary-200); color: var(--primary-500); }
+
+/* ---------- Header / body ---------- */
+.aa-modal__header {
+    padding: 0 2rem;
+    text-align: center;
+}
+.aa-modal__title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-500);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+.aa-modal__body {
+    padding: 0.75rem 2rem 1.5rem;
+    text-align: center;
+    color: var(--text-400);
+    line-height: 1.55;
+    font-size: 0.95rem;
+}
+.aa-modal__body p { margin: 0; }
+
+/* ---------- Footer ---------- */
+.aa-modal__footer {
+    display: flex;
+    gap: 0.625rem;
+    padding: 1rem 1.5rem 1.5rem;
+    background: var(--text-500);
+    border-top: 1px solid #f3f4f6;
+}
+
+/* Own button namespace so global .btn.aa-* rules don't override */
+.aa-modal-btn {
+    flex: 1;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 0.625rem;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
+    font-family: inherit;
+}
+.aa-modal-btn:hover  { transform: translateY(-1px); }
+.aa-modal-btn:active { transform: translateY(0); }
+.aa-modal-btn:focus-visible {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+}
+
+.aa-modal-btn--ghost {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    color: #374151;
+}
+.aa-modal-btn--ghost:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.aa-modal-btn--danger  { background: var(--error); color: #fff; }
+.aa-modal-btn--danger:hover  { background: var(--error); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35); }
+
+/*Restaurar colores amarillos anteriores*/
+.aa-modal-btn--warning { background: var(--secondary-500); color: #fff; }
+.aa-modal-btn--warning:hover { background: var(--secondary-600); box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35); }
+
+.aa-modal-btn--primary { background: var(--accent-500); color: #fff; }
+.aa-modal-btn--primary:hover { background: var(--accent-600); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35); }
+
+.aa-modal-btn--info    { background: var(--primary-500); color: #fff; }
+.aa-modal-btn--info:hover    { background: var(--primary-600); box-shadow: 0 6px 16px var(--primary-200); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+    .aa-modal { border-radius: 0.875rem; }
+    .aa-modal__footer { flex-direction: column-reverse; }
+    .aa-modal-btn { width: 100%; }
+}

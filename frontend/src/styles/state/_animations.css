@@ -1,0 +1,18 @@
+/* ==========================================================================
+ * SHARED ANIMATIONS
+ * ========================================================================== */
+
+@keyframes kebab-fade-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aa-modal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes aa-modal-scale {
+    from { opacity: 0; transform: scale(0.94) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}

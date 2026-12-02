@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constants/routes";
+import { useLocation, useNavigate } from "react-router-dom";
+import { pathAfterAuth } from "../utils/authRedirect";
 
 import AuthInputField from "./common/AuthInputField";
-import useAuthContext from "../../context/AuthContext";
-import useForm from "../../hooks/useForm";
+import useAuthContext from "../context/AuthContext";
+import useForm from "../../../hooks/useForm";
 
 // Import the validation schema for the registration form
-import { registrationValidationSchema } from "../../utils/validation/auth/registrationValidationSchema";
+import { registrationValidationSchema } from "../validation/registrationValidationSchema";
 
 export default function RegisterForm() {
     const { t } = useTranslation('auth');
@@ -16,6 +16,7 @@ export default function RegisterForm() {
     const { t: tErrors } = useTranslation('errors');
 
     const navigate = useNavigate();
+    const location = useLocation();
     const { register, loading, error } = useAuthContext();
 
     // State to hold any error message to display to the user
@@ -46,12 +47,9 @@ export default function RegisterForm() {
         // Call the register function from the useAuth hook with the form data
         const result = await register(formData);
 
-        console.log('Registration result in form:', result);
         // Handle successful registration
         if (result.success) {
-            // Redirect to login page after successful registration
-            console.log('Registration successful, redirecting to login page...');
-            navigate(ROUTES.HOME);
+            navigate(pathAfterAuth(location), { replace: true });
         
         // Handle registration failure
         } else {

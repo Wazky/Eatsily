@@ -1,0 +1,103 @@
+{
+    "myLibraries": {
+        "count_one": "{{count}} biblioteca",
+        "count_other": "{{count}} bibliotecas",
+        "create": "Nueva biblioteca",
+        "loading": "Cargando tus bibliotecas..."
+    },
+    "grid": {
+        "empty": {
+            "title": "Todavía no tienes bibliotecas",
+            "subtitle": "Agrupa recetas en colecciones para encontrarlas fácilmente.",
+            "action": "Crear biblioteca"
+        }
+    },
+    "card": {
+        "recipes_one": "{{count}} receta",
+        "recipes_other": "{{count}} recetas",
+        "private": "Privada"
+    },
+    "detail": {
+        "loading": "Cargando biblioteca...",
+        "backToMine": "Mis bibliotecas",
+        "backToProfile": "Perfil de @{{username}}",
+        "by": "de @{{username}}",
+        "empty": {
+            "title": "Esta biblioteca aún no tiene recetas",
+            "ownerSubtitle": "Guarda recetas desde su detalle o desde el menú ⋮ de cada tarjeta.",
+            "subtitle": "Su autor todavía no ha añadido recetas."
+        },
+        "notFound": {
+            "title": "Biblioteca no encontrada",
+            "subtitle": "No existe o es privada.",
+            "action": "Ir a mis bibliotecas"
+        }
+    },
+    "save": {
+        "button": "Guardar en biblioteca",
+        "buttonShort": "Guardar",
+        "title": "Guardar en biblioteca",
+        "loading": "Cargando tus bibliotecas...",
+        "empty": "Todavía no tienes bibliotecas. Crea una para guardar esta receta.",
+        "newLibrary": "Nueva biblioteca",
+        "done": "Hecho",
+        "error": "No se pudo guardar el cambio. Inténtalo de nuevo."
+    },
+    "actions": {
+        "edit": "Editar",
+        "makePublic": "Hacer pública",
+        "makePrivate": "Hacer privada",
+        "delete": "Eliminar",
+        "removeRecipe": "Quitar de la biblioteca"
+    },
+    "form": {
+        "createTitle": "Nueva biblioteca",
+        "editTitle": "Editar biblioteca",
+        "name": "Nombre",
+        "namePlaceholder": "Ej.: Cenas rápidas",
+        "nameRequired": "El nombre es obligatorio",
+        "description": "Descripción",
+        "descriptionPlaceholder": "¿Para qué es esta biblioteca? (opcional)",
+        "icon": "Icono",
+        "color": "Color",
+        "visibility": "Visibilidad",
+        "private": "Privada",
+        "public": "Pública",
+        "privateHint": "Solo tú puedes verla.",
+        "publicHint": "Cualquiera puede verla en tu perfil. Tus recetas privadas siguen ocultas.",
+        "create": "Crear",
+        "save": "Guardar cambios",
+        "saveError": "No se pudo guardar la biblioteca. Inténtalo de nuevo."
+    },
+    "confirmations": {
+        "deleteLibrary": {
+            "title": "¿Eliminar esta biblioteca?",
+            "message": "Las recetas que contiene no se eliminarán.",
+            "confirmLabel": "Eliminar"
+        }
+    },
+    "icons": {
+        "bookmark": "Marcador",
+        "heart": "Corazón",
+        "star": "Estrella",
+        "basket": "Cesta",
+        "cup": "Bebida caliente",
+        "egg": "Huevo frito",
+        "fire": "Fuego",
+        "clock": "Reloj",
+        "sun": "Sol",
+        "snow": "Nieve",
+        "calendar": "Calendario",
+        "gift": "Regalo"
+    },
+    "colors": {
+        "primary": "Azul marino",
+        "secondary": "Terracota",
+        "accent": "Verde azulado",
+        "green": "Verde salvia",
+        "orange": "Naranja",
+        "red": "Rojo",
+        "blue": "Azul",
+        "gray": "Gris"
+    }
+}

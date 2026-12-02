@@ -1,16 +1,16 @@
 
 import { useNavigate } from "react-router-dom";
-import { 
+import {
     recipeCreationStep1ValidationSchema,
     recipeCreationStep2ValidationSchema,
     recipeCreationStep3ValidationSchema,
     recipeCreationStep4ValidationSchema,
     recipeFullValidationSchema
-} from "../../utils/validation/recipe/recipeCreationValidationSchema";
-import { useState } from "react";
-import RecipeService from "../../services/recipes/RecipeService";
-import { ROUTES } from "../../constants/routes";
-import validators from "../../utils/validation/validators";
+} from "../validation/recipeCreationValidationSchema";
+import { useMemo, useState } from "react";
+import RecipeService from "../services/RecipeService";
+import { ROUTES } from "../../../constants/routes";
+import validators from "../../../utils/validation/validators";
 
 const TOTAL_STEPS = 4;
 
@@ -22,16 +22,33 @@ const FORM_STEP_SCHEMAS = {
     4: recipeCreationStep4ValidationSchema 
 };
 
+const emptyIngredientDraft = {
+    ingredientId: null,
+    ingredientName: '',
+    quantity: '',
+    unitId: null,
+    notes: ''
+};
+
+const emptyStepDraft = {
+    id: null,
+    stepNumber: null,
+    title: '',
+    description: '',
+    durationMinutes: 0,
+    type: 'PREPARATION',
+    imagePath: null
+};
+
 const initialFormData = {
     // Step 0: Locale
     locale: localStorage.getItem('language') || 'en',
     // Step 1: Basic Info
     title : '',
     description: '',
-    difficulty: '',
+    difficulty: 'none',
     servings: 1,
-    preparationTime: 0,
-    cookingTime: 0,
+    imagePath: null,
     // Step 2: Ingredients
     ingredients: [],
     // Step 3: Preparation Steps
@@ -66,14 +83,30 @@ export default function useCreateRecipe() {
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const [submitError, setSubmitError] = useState(null);
-    const [ingredientFieldErrors, setIngredientFieldErrors] = useState([]);
+    const [ingredientDraft, setIngredientDraft] = useState(emptyIngredientDraft);
+    const [editingIngredientIndex, setEditingIngredientIndex] = useState(null);
+    const [ingredientDraftErrors, setIngredientDraftErrors] = useState({});
+    // Client-side only: allergens per ingredientId, learned from autocomplete search results.
+    // Used to compute a live allergen preview without resubmitting them to the backend.
+    const [ingredientAllergensById, setIngredientAllergensById] = useState({});
+    const [stepDraft, setStepDraft] = useState(emptyStepDraft);
+    const [editingStepIndex, setEditingStepIndex] = useState(null);
+    const [stepDraftErrors, setStepDraftErrors] = useState({});
 
     const isLocaleStep = currentStep === 0;
     const wizardStep = currentStep;
     const totalSteps = TOTAL_STEPS;
 
-    const updateField = (field, value) => {
-        setFormData(prev => ({ ...prev, [field]: value }));
+    const hasEnteredData = formData.title.trim() !== '' ||
+        formData.description.trim() !== '' ||
+        formData.ingredients.length > 0 ||
+        formData.steps.length > 0;
+
+    const updateField = (field, valueOrUpdater) => {
+        setFormData(prev => ({
+            ...prev,
+            [field]: typeof valueOrUpdater === 'function' ? valueOrUpdater(prev[field]) : valueOrUpdater
+        }));
 
         if (errors[field]) {
             setErrors(prev => { 
@@ -86,46 +119,71 @@ export default function useCreateRecipe() {
 
     // -- Ingredient Handlers -------------------------------------------------
 
-    const addIngredient = () => {
-        setFormData(prev => ({ 
-            ...prev,
-            ingredients: [
-                ...prev.ingredients,
-                { 
-                    ingredientId: null,
-                    ingredientName: '',
-                    quantity: '',
-                    unitId: null,
-                    notes: ''
-                }
-            ]
-        }));
+    const updateIngredientDraft = (field, value) => {
+        setIngredientDraft(prev => ({ ...prev, [field]: value }));
+
+        if (ingredientDraftErrors[field]) {
+            setIngredientDraftErrors(prev => ({ ...prev, [field]: false }));
+        }
     };
 
-    const updateIngredient =  (index, field, value) => {
+    const registerIngredientAllergens = (ingredientId, allergens) => {
+        setIngredientAllergensById(prev => ({ ...prev, [ingredientId]: allergens ?? [] }));
+    };
+
+    // Distinct allergens across the ingredients added so far, for the live wizard preview.
+    const previewAllergens = useMemo(() => {
+        const uniqueAllergens = new Map();
+        for (const ingredient of formData.ingredients) {
+            const allergens = ingredientAllergensById[ingredient.ingredientId] ?? [];
+            for (const allergen of allergens) {
+                uniqueAllergens.set(allergen.id, allergen);
+            }
+        }
+        return Array.from(uniqueAllergens.values());
+    }, [formData.ingredients, ingredientAllergensById]);
+
+    const selectIngredientForEdit = (index) => {
+        setIngredientDraft({ ...formData.ingredients[index] });
+        setEditingIngredientIndex(index);
+        setIngredientDraftErrors({});
+    };
+
+    const cancelIngredientEdit = () => {
+        setIngredientDraft(emptyIngredientDraft);
+        setEditingIngredientIndex(null);
+        setIngredientDraftErrors({});
+    };
+
+    const saveIngredientDraft = () => {
+        const fieldErrors = validators.ingredientFieldErrors([ingredientDraft])[0];
+        if (Object.values(fieldErrors).some(Boolean)) {
+            setIngredientDraftErrors(fieldErrors);
+            return false;
+        }
+
         setFormData(prev => {
-            const updatedIngredients = [...prev.ingredients];
-            updatedIngredients[index] = { ...updatedIngredients[index], [field]: value };
-            return { ...prev, ingredients: updatedIngredients };
-        });
-        setIngredientFieldErrors(prev => {
-            const updated = [...prev];
-            if (updated[index]) {
-                updated[index] = { ...updated[index], [field]: false};
+            const ingredients = [...prev.ingredients];
+            if (editingIngredientIndex !== null) {
+                ingredients[editingIngredientIndex] = ingredientDraft;
+            } else {
+                ingredients.push(ingredientDraft);
             }
-
-            // If no field errors, clear general ingredients error
-            const allClear = updated.every(ingErr => (ingErr === null || Object.values(ingErr).every(e => e === false)));
-            if (allClear) {
-                setErrors(prevErrors => {
-                    const newErrors = { ...prevErrors};
-                    delete newErrors.ingredients;
-                    return newErrors;
-                })
-            }
-
-            return updated;
+            return { ...prev, ingredients };
         });
+
+        if (errors.ingredients) {
+            setErrors(prev => {
+                const e = { ...prev };
+                delete e.ingredients;
+                return e;
+            });
+        }
+
+        setIngredientDraft(emptyIngredientDraft);
+        setEditingIngredientIndex(null);
+        setIngredientDraftErrors({});
+        return true;
     };
 
     const removeIngredient = (index) => {
@@ -133,45 +191,65 @@ export default function useCreateRecipe() {
             ...prev,
             ingredients: prev.ingredients.filter((_, i) => i !== index)
         }));
+
+        if (editingIngredientIndex === index) {
+            cancelIngredientEdit();
+        } else if (editingIngredientIndex !== null && index < editingIngredientIndex) {
+            setEditingIngredientIndex(prev => prev - 1);
+        }
     };
 
     // -- Step Handlers -------------------------------------------------
 
-    const addStep = () => {
-        setFormData(prev => ({
-            ...prev,
-            steps: [
-                ...prev.steps,
-                {
-                    stepNumber: prev.steps.length + 1,
-                    title: '',
-                    description: ''
-                }
-            ]
-        }));
+    const updateStepDraft = (field, value) => {
+        setStepDraft(prev => ({ ...prev, [field]: value }));
+
+        if (stepDraftErrors[field]) {
+            setStepDraftErrors(prev => ({ ...prev, [field]: false }));
+        }
     };
 
-    const updateStep = (index, field, value) => {
+    const selectStepForEdit = (index) => {
+        setStepDraft({ ...formData.steps[index] });
+        setEditingStepIndex(index);
+        setStepDraftErrors({});
+    };
+
+    const cancelStepEdit = () => {
+        setStepDraft(emptyStepDraft);
+        setEditingStepIndex(null);
+        setStepDraftErrors({});
+    };
+
+    const saveStepDraft = () => {
+        const fieldErrors = validators.stepFieldErrors([stepDraft])[0];
+        if (Object.values(fieldErrors).some(Boolean)) {
+            setStepDraftErrors(fieldErrors);
+            return false;
+        }
+
         setFormData(prev => {
             const steps = [...prev.steps];
-            steps[index] = { ...steps[index], [field]: value };
-            return { ...prev, steps: steps };
+            if (editingStepIndex !== null) {
+                steps[editingStepIndex] = stepDraft;
+            } else {
+                steps.push({ ...stepDraft, stepNumber: prev.steps.length + 1 });
+            }
+            return { ...prev, steps };
         });
-        if (field === 'description' && errors.steps) {
-            setFormData(prev => {
-                const allDescribed = prev.steps.every((prevStep, prevIndex) =>
-                    prevIndex === index ? value?.trim() !== '' : prevStep.description?.trim() !== ''
-                );
-                if (allDescribed) {
-                    setErrors(prevErrors => {
-                        const newErrors = { ...prevErrors };
-                        delete newErrors.steps;
-                        return newErrors;
-                    });
-                }
-                return prev;
+
+        if (errors.steps) {
+            setErrors(prev => {
+                const e = { ...prev };
+                delete e.steps;
+                return e;
             });
         }
+
+        setStepDraft(emptyStepDraft);
+        setEditingStepIndex(null);
+        setStepDraftErrors({});
+        return true;
     };
 
     const removeStep = (index) => {
@@ -179,6 +257,12 @@ export default function useCreateRecipe() {
             ...prev,
             steps: prev.steps.filter((_, i) => i !== index)
         }));
+
+        if (editingStepIndex === index) {
+            cancelStepEdit();
+        } else if (editingStepIndex !== null && index < editingStepIndex) {
+            setEditingStepIndex(prev => prev - 1);
+        }
     };
 
     // -- Navigation Handlers -------------------------------------------------
@@ -195,16 +279,10 @@ export default function useCreateRecipe() {
 
         if (Object.keys(stepErrors).length > 0) {
             setErrors(stepErrors);
-            if (stepErrors.ingredients) {
-                setIngredientFieldErrors(
-                    validators.ingredientFieldErrors(formData.ingredients)
-                );
-            }
             return;
         }
 
         setErrors({});
-        setIngredientFieldErrors([]);
         setCurrentStep(prev => Math.min(prev + 1, TOTAL_STEPS));
         return true;
     };
@@ -212,6 +290,19 @@ export default function useCreateRecipe() {
     const prevStep = () => {
         setErrors({});
         setCurrentStep(prev => Math.max(prev - 1, 0));
+    };
+
+    // Resets step 1+ data and applies the newly selected locale.
+    const applyLocaleChange = (newLocale) => {
+        setFormData({ ...initialFormData, locale: newLocale });
+        setErrors({});
+        setIngredientDraft(emptyIngredientDraft);
+        setEditingIngredientIndex(null);
+        setIngredientDraftErrors({});
+        setIngredientAllergensById({});
+        setStepDraft(emptyStepDraft);
+        setEditingStepIndex(null);
+        setStepDraftErrors({});
     };
 
     // -- Submission Handler -------------------------------------------------
@@ -228,13 +319,26 @@ export default function useCreateRecipe() {
         setSubmitError(null);
 
         try {
-            const result = await RecipeService.createRecipe(formData);
+            // Backend's RecipeStepRequest has no `id` field; the wizard's step draft carries one
+            // (used to distinguish new/existing steps when editing) but it must not be sent here.
+            const payload = {
+                ...formData,
+                steps: formData.steps.map(step => ({
+                    stepNumber: step.stepNumber,
+                    title: step.title,
+                    description: step.description,
+                    durationMinutes: step.durationMinutes,
+                    type: step.type,
+                    imagePath: step.imagePath
+                }))
+            };
+            const result = await RecipeService.createRecipe(payload);
 
             if (result.success) {
                 navigate(ROUTES.RECIPE_DETAIL.replace(':id', result.data.id));
                 return true;                
             } else {
-                setSubmitError(result.error);
+                setSubmitError(result.error?.message || result.error?.code || 'An error occurred while creating the recipe');
                 return false;
             }
         } catch (err) {
@@ -250,20 +354,33 @@ export default function useCreateRecipe() {
         wizardStep,
         totalSteps: TOTAL_STEPS,
         isLocaleStep,
+        hasEnteredData,
         formData,
         errors,
-        ingredientFieldErrors,        
+        ingredientDraft,
+        ingredientDraftErrors,
+        editingIngredientIndex,
         loading,
         submitError,
         updateField,
-        addIngredient,
-        updateIngredient,
+        updateIngredientDraft,
+        selectIngredientForEdit,
+        cancelIngredientEdit,
+        saveIngredientDraft,
         removeIngredient,
-        addStep,
-        updateStep,
+        registerIngredientAllergens,
+        previewAllergens,
+        stepDraft,
+        stepDraftErrors,
+        editingStepIndex,
+        updateStepDraft,
+        selectStepForEdit,
+        cancelStepEdit,
+        saveStepDraft,
         removeStep,
         nextStep,
         prevStep,
+        applyLocaleChange,
         submit
     };
 

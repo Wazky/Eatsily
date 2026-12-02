@@ -1,4 +1,4 @@
-import { required, minLength, maxLength, alphabetic } from "../../validationHelpers";
+import { required, minLength, maxLength, alphabetic } from "../../../../utils/validation/validationHelpers";
 
 // == Surname Validation ==
 

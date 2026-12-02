@@ -1,0 +1,82 @@
+/* ==========================================================================
+ * LIBRARY DETAIL
+ * ========================================================================== */
+
+.library-detail__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 1rem;
+    color: var(--text-500);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.library-detail__back:hover {
+    text-decoration: underline;
+}
+
+.library-detail__header {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 56px 20px 20px;
+    background: var(--text-500);
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+}
+
+.library-detail__info {
+    min-width: 0;
+    flex: 1;
+}
+
+.library-detail__name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-500);
+    margin: 0 0 4px;
+    overflow-wrap: anywhere;
+}
+
+.library-detail__description {
+    margin: 0 0 10px;
+    color: var(--primary-400);
+    line-height: 1.5;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.library-detail__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    font-size: 14px;
+    color: var(--primary-400);
+}
+
+.library-detail__meta a {
+    color: var(--accent-500);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.library-detail__meta a:hover {
+    text-decoration: underline;
+}
+
+.library-detail__menu {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+
+.library-detail__header .kebab-menu__trigger {
+    color: var(--primary-500);
+}
+
+.library-detail__header .kebab-menu__trigger:hover {
+    background: var(--primary-200);
+}

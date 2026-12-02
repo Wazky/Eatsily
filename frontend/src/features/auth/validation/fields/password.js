@@ -1,4 +1,4 @@
-import { required, minLength, maxLength, password } from "../../validationHelpers";
+import { required, minLength, maxLength, password } from "../../../../utils/validation/validationHelpers";
 
 // == Password Validation ==
 

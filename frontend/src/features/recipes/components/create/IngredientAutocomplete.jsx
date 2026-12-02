@@ -1,15 +1,17 @@
 import { useTranslation } from "react-i18next";
-import useIngredientSearch from "../../../hooks/catalog/useIngredientSearch";
+import useIngredientSearch from "../../../catalog/hooks/useIngredientSearch";
 import { useEffect, useRef, useState } from "react";
+import { getTranslatedName } from "../../../../utils/helpers";
 
 export default function IngredientAutocomplete({
     value,
     onSelect,
     onChange,
-    isInvalid
+    isInvalid,
+    locale
 }) {
     const { t } = useTranslation("recipes");
-    const { ingredients, loading, search, clear } = useIngredientSearch();
+    const { ingredients, loading, search, clear } = useIngredientSearch(locale);
     const [open, setOpen] = useState(false);
     const wrapperRef = useRef(null);
 
@@ -21,9 +23,10 @@ export default function IngredientAutocomplete({
     }
 
     const handleSelect = (ingredient) => {
-        onSelect({ 
+        onSelect({
             ingredientId: ingredient.id,
-            ingredientName: ingredient.name
+            ingredientName: getTranslatedName(ingredient.translation, locale),
+            allergens: ingredient.allergens
         });
         clear();
         setOpen(false);
@@ -66,23 +69,27 @@ export default function IngredientAutocomplete({
                         </li>
                     )}
 
-                    {!loading && ingredients.map(ingredient => (
-                        <li
-                            key={ingredient.id}
-                            className="ingredient-autocomplete__item"
-                            onMouseDown={() => handleSelect(ingredient)}
-                        >
-                            <span className="ingredient-autocomplete__name">
-                                {ingredient.name}
-                                {ingredient.categoryName && (
-                                    <span className="ingredient-autocomplete__category">
-                                        ({ingredient.categoryName})
-                                    </span>
-                                )}
-                            </span>
+                    {!loading && ingredients.map(ingredient => {
+                        const categoryName = getTranslatedName(ingredient.category?.translations, locale);
 
-                        </li>
-                    ))}
+                        return (
+                            <li
+                                key={ingredient.id}
+                                className="ingredient-autocomplete__item"
+                                onMouseDown={() => handleSelect(ingredient)}
+                            >
+                                <span className="ingredient-autocomplete__name">
+                                    {getTranslatedName(ingredient.translation, locale)}
+                                    {categoryName && (
+                                        <span className="ingredient-autocomplete__category">
+                                            ({categoryName})
+                                        </span>
+                                    )}
+                                </span>
+
+                            </li>
+                        );
+                    })}
 
                     {!loading && ingredients.length === 0 && (
                         <li className="ingredient-autocomplete__item ingredient-autocomplete__item-empty">

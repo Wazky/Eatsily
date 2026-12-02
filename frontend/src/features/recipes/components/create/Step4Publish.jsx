@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { formatDate } from "../../../utils/helpers";
+import { formatDate } from "../../../../utils/helpers";
 
 export default function Step4Publish({ formData, updateField }) {
     const { t } = useTranslation("recipes");

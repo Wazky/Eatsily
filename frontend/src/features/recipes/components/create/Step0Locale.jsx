@@ -1,16 +1,7 @@
 import { useTranslation } from "react-i18next";
-import esFlag from "../../../assets/images/flags/es.png";
-import enFlag from "../../../assets/images/flags/gb.png";
-import glFlag from "../../../assets/images/flags/gl.png";
+import { SUPPORTED_LOCALES } from "../../constants.js";
 
-
-const SUPPORTED_LOCALES = [
-    { value: 'es', flag: esFlag, labelKey: 'lang.es' },
-    { value: 'en', flag: enFlag, labelKey: 'lang.en' },
-    { value: 'gl', flag: glFlag, labelKey: 'lang.gl' },
-];
-
-export default function Step0Locale({ formData, updateField }) {
+export default function Step0Locale({ formData, onSelectLocale }) {
     const { t } = useTranslation("recipes");
     const { t: tCommon } = useTranslation("common");
 
@@ -36,18 +27,17 @@ export default function Step0Locale({ formData, updateField }) {
                         key={locale.value}
                         type="button"
                         className={`locale-option ${formData.locale === locale.value ? 'locale-option--selected' : ''}`}
-                        onClick={() => updateField('locale', locale.value)}
+                        onClick={() => onSelectLocale(locale.value)}
                     >
-                        <img 
-                            src={locale.flag}
-                            alt={t(locale.labelKey)}
-                            className="locale-option__flag"
-                        />
+
+                        <img src={locale.flag} alt={t(locale.labelKey)} className="locale-option__flag"/>
                         <span className="locale-option__name">{tCommon(locale.labelKey)}</span>
                         <span className="locale-option__desc">{t("recipeCreate.locale.create", { language: tCommon(locale.labelKey) })}</span>
+
                         {formData.locale === locale.value && (
                             <i className="bi bi-check-circle-fill locale-option__check" />
                         )}
+
                     </button>
                 ))}
             </div>

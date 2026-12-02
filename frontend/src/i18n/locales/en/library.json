@@ -1,0 +1,103 @@
+{
+    "myLibraries": {
+        "count_one": "{{count}} library",
+        "count_other": "{{count}} libraries",
+        "create": "New library",
+        "loading": "Loading your libraries..."
+    },
+    "grid": {
+        "empty": {
+            "title": "You don't have any libraries yet",
+            "subtitle": "Group recipes into collections to find them easily.",
+            "action": "Create library"
+        }
+    },
+    "card": {
+        "recipes_one": "{{count}} recipe",
+        "recipes_other": "{{count}} recipes",
+        "private": "Private"
+    },
+    "detail": {
+        "loading": "Loading library...",
+        "backToMine": "My libraries",
+        "backToProfile": "@{{username}}'s profile",
+        "by": "by @{{username}}",
+        "empty": {
+            "title": "This library has no recipes yet",
+            "ownerSubtitle": "Save recipes from their detail page or from the ⋮ menu of each card.",
+            "subtitle": "Its owner hasn't added any recipes yet."
+        },
+        "notFound": {
+            "title": "Library not found",
+            "subtitle": "It doesn't exist or it's private.",
+            "action": "Go to my libraries"
+        }
+    },
+    "save": {
+        "button": "Save to library",
+        "buttonShort": "Save",
+        "title": "Save to library",
+        "loading": "Loading your libraries...",
+        "empty": "You don't have any libraries yet. Create one to save this recipe.",
+        "newLibrary": "New library",
+        "done": "Done",
+        "error": "The change could not be saved. Please try again."
+    },
+    "actions": {
+        "edit": "Edit",
+        "makePublic": "Make public",
+        "makePrivate": "Make private",
+        "delete": "Delete",
+        "removeRecipe": "Remove from library"
+    },
+    "form": {
+        "createTitle": "New library",
+        "editTitle": "Edit library",
+        "name": "Name",
+        "namePlaceholder": "E.g. Quick dinners",
+        "nameRequired": "The name is required",
+        "description": "Description",
+        "descriptionPlaceholder": "What is this library for? (optional)",
+        "icon": "Icon",
+        "color": "Color",
+        "visibility": "Visibility",
+        "private": "Private",
+        "public": "Public",
+        "privateHint": "Only you can see it.",
+        "publicHint": "Anyone can see it on your profile. Your private recipes stay hidden.",
+        "create": "Create",
+        "save": "Save changes",
+        "saveError": "The library could not be saved. Please try again."
+    },
+    "confirmations": {
+        "deleteLibrary": {
+            "title": "Delete this library?",
+            "message": "The recipes it contains will not be deleted.",
+            "confirmLabel": "Delete"
+        }
+    },
+    "icons": {
+        "bookmark": "Bookmark",
+        "heart": "Heart",
+        "star": "Star",
+        "basket": "Basket",
+        "cup": "Hot drink",
+        "egg": "Fried egg",
+        "fire": "Fire",
+        "clock": "Clock",
+        "sun": "Sun",
+        "snow": "Snow",
+        "calendar": "Calendar",
+        "gift": "Gift"
+    },
+    "colors": {
+        "primary": "Navy",
+        "secondary": "Terracotta",
+        "accent": "Teal",
+        "green": "Sage",
+        "orange": "Orange",
+        "red": "Red",
+        "blue": "Blue",
+        "gray": "Gray"
+    }
+}

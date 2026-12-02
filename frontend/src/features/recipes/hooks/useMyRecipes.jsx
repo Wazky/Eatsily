@@ -1,5 +1,5 @@
 import { useState,   useCallback, useEffect } from "react";
-import RecipeService from "../../services/recipes/RecipeService";
+import RecipeService from "../services/RecipeService";
 
 export default function useMyRecipes() {
     const [recipes, setRecipes] = useState([]);

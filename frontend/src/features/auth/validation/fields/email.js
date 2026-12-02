@@ -1,4 +1,4 @@
-import { required, email } from "../../validationHelpers";
+import { required, email } from "../../../../utils/validation/validationHelpers";
 
 // == Email Validation ==
 

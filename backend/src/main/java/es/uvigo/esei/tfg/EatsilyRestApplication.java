@@ -10,12 +10,15 @@ import java.util.stream.Stream;
 import javax.ws.rs.ApplicationPath;
 import javax.ws.rs.core.Application;
 
-import es.uvigo.esei.tfg.rest.AuthResource;
-import es.uvigo.esei.tfg.rest.PeopleResource;
-import es.uvigo.esei.tfg.rest.UsersResource;
-import es.uvigo.esei.tfg.rest.RecipeResource;
-import es.uvigo.esei.tfg.rest.CatalogResource;
-import es.uvigo.esei.tfg.security.JwtAuthenticationFilter;
+import org.glassfish.jersey.media.multipart.MultiPartFeature;
+
+import es.uvigo.esei.tfg.user.AuthResource;
+import es.uvigo.esei.tfg.user.UsersResource;
+import es.uvigo.esei.tfg.recipes.RecipeResource;
+import es.uvigo.esei.tfg.catalog.CatalogResource;
+import es.uvigo.esei.tfg.library.LibraryResource;
+import es.uvigo.esei.tfg.common.media.ImageResource;
+import es.uvigo.esei.tfg.common.security.JwtAuthenticationFilter;
 
 /**
  * Configuration of the REST application. This class includes the resources and
@@ -29,12 +32,14 @@ public class EatsilyRestApplication extends Application {
 	@Override
 	public Set<Class<?>> getClasses() {
 		return Stream.of(
-			PeopleResource.class,
 			UsersResource.class,
 			AuthResource.class,
 			JwtAuthenticationFilter.class,
 			RecipeResource.class,
-			CatalogResource.class
+			CatalogResource.class,
+			LibraryResource.class,
+			ImageResource.class,
+			MultiPartFeature.class
 		).collect(toSet());
 	}
 	

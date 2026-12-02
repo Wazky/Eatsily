@@ -1,0 +1,13 @@
+{
+    "hero": {
+        "title": "¿Qué cocinamos hoy?",
+        "placeholder": "Buscar recetas...",
+        "submit": "Buscar"
+    },
+    "recent": {
+        "title": "Recetas recientes",
+        "viewAll": "Ver todas",
+        "loading": "Cargando recetas...",
+        "error": "No se han podido cargar las recetas."
+    }
+}

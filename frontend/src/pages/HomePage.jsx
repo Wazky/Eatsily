@@ -1,53 +1,95 @@
-import MainLayout from "../components/layout/MainLayout";
-import useAuthContext from "../context/AuthContext";
-import authService from "../services/auth/AuthService";
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Link, useNavigate } from "react-router-dom";
+import { ROUTES } from "../constants/routes";
+import RecipeGrid from "../features/recipes/components/list/RecipeGrid";
+import useRecipes from "../features/recipes/hooks/useRecipes";
+import { parseRecipeFilters } from "../features/recipes/utils/recipeFilters";
+import SaveToLibraryModal from "../features/library/components/SaveToLibraryModal";
+
+const RECENT_RECIPES_LIMIT = 4;
 
 export default function HomePage() {
-    
-    const { user, loading, error, logout } = useAuthContext();
+    const { t, i18n } = useTranslation("home");
+    const { t: tLibrary } = useTranslation("library");
+    const navigate = useNavigate();
+    const [query, setQuery] = useState("");
+    const [recipeToSave, setRecipeToSave] = useState(null);
 
-    const handleLogout = async () => {
-        const response = await logout();
+    const filters = useMemo(
+        () => parseRecipeFilters(new URLSearchParams(), i18n.language),
+        [i18n.language]
+    );
+    const { recipes, loading, error } = useRecipes(filters);
 
-        if (response.success) {
-            alert("Logged out successfully!");
-        } else {
-            alert("Logout failed: " + response.error);
+    const handleSearch = (event) => {
+        event.preventDefault();
+        const title = query.trim();
+        navigate(title ? `${ROUTES.RECIPES}?${new URLSearchParams({ title })}` : ROUTES.RECIPES);
+    };
+
+    const getActions = (recipe) => [
+        {
+            label: tLibrary("save.button"),
+            icon: "bi bi-bookmark-plus",
+            onClick: () => setRecipeToSave(recipe.id)
         }
+    ];
 
-    }
-
-    const handleRefresh = async () => {
-        const response = await authService.refreshToken();
-        if (response.success) {
-            alert("Token refreshed successfully!");
+    const renderRecentRecipes = () => {
+        if (loading) {
+            return <p className="loading-text">{t("recent.loading")}</p>;
         }
-            else {
-            alert("Token refresh failed: " + response.error);
-            }
-    }
+        if (error) {
+            return <p className="error-text">{t("recent.error")}</p>;
+        }
+        return (
+            <RecipeGrid
+                recipes={recipes.slice(0, RECENT_RECIPES_LIMIT)}
+                getActions={getActions}
+                emptyState="comunity"
+                locale={filters.locale}
+            />
+        );
+    };
 
     return (
-        <div className="bg-secondary-400 m-3 p-3 rounded-3 shadow-lg">
-            <h1>Welcome to your dashboard!</h1>
+    <div className="page-container">
 
-            {loading && <p>Loading user data...</p>}
+        <section className="home-hero">
+            <h1 className="home-hero__title">{t("hero.title")}</h1>
+            <form className="home-hero__search" onSubmit={handleSearch}>
+                <input
+                    type="search"
+                    className="home-hero__input"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder={t("hero.placeholder")}
+                    aria-label={t("hero.placeholder")}
+                />
+                <button type="submit" className="btn aa-accent home-hero__submit">
+                    {t("hero.submit")}
+                </button>
+            </form>
+        </section>
 
-            {error && <p className="text-danger">Error loading user data: {error.message}</p>}
-
-            {user && (
-                <div>
-                    <p><strong>Id:</strong> {user.id}</p>
-                    <p><strong>Username:</strong> {user.username}</p>
-                    <p><strong>Email:</strong> {user.email}</p>
-                    <p><strong>Role:</strong> {user.role}</p>
-                </div>
-            )}
-
-            <div className="d-flex gap-2">
-                <button className="aa-bg-primary rounded-2 border-light mt-3" onClick={handleLogout}>Logout</button>
-                <button className="aa-bg-accent rounded-2 border-light mt-3" onClick={handleRefresh}>Refresh Token</button>
+        <section>
+            <div className="home-section__header">
+                <h2 className="home-section__title">{t("recent.title")}</h2>
+                <Link to={ROUTES.RECIPES} className="home-section__link">
+                    {t("recent.viewAll")} <i className="bi bi-chevron-right"></i>
+                </Link>
             </div>
-        </div>
+            {renderRecentRecipes()}
+        </section>
+
+        {recipeToSave !== null && (
+            <SaveToLibraryModal
+                recipeId={recipeToSave}
+                onClose={() => setRecipeToSave(null)}
+            />
+        )}
+
+    </div>
     );
 }

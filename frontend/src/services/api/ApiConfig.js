@@ -1,7 +1,7 @@
 import $ from 'jquery';
 import { ENDPOINTS } from './endpoints';
-import tokenManager from '../auth/tokenManager';
-import authService from '../auth/AuthService';
+import tokenManager from '../../features/auth/services/tokenManager';
+import authService from '../../features/auth/services/AuthService';
 import { ROUTES } from '../../constants/routes';
 
 const BACKEND_URL = '/Eatsily/rest';

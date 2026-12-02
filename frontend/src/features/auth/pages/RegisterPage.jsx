@@ -1,12 +1,12 @@
-import AuthLayout from "../../components/layout/AuthLayout";
-import AuthContentContainer from "../../components/auth/common/AuthContentContainer";
-import RegisterHeader from "../../components/auth/RegisterHeader";
-import RegisterForm from "../../components/auth/RegisterFrom";
-import AuthFooter from "../../components/auth/common/AuthFooter";
+import AuthLayout from "../components/AuthLayout";
+import AuthContentContainer from "../components/common/AuthContentContainer";
+import RegisterHeader from "../components/RegisterHeader";
+import RegisterForm from "../components/RegisterForm";
+import AuthFooter from "../components/common/AuthFooter";
 
-import AuthSideImg from "../../components/auth/common/AuthSideImg";
+import AuthSideImg from "../components/common/AuthSideImg";
 // Image Imports
-import registerImg from "../../assets/images/register-img.jpg"
+import registerImg from "../../../assets/images/register-img.jpg"
 import { useTranslation } from "react-i18next";
 
 

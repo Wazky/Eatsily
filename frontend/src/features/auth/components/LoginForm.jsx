@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constants/routes";
+import { useLocation, useNavigate } from "react-router-dom";
+import { pathAfterAuth } from "../utils/authRedirect";
 
 import AuthInputField from "./common/AuthInputField";
-import useAuthContext from "../../context/AuthContext";
-import useForm from "../../hooks/useForm";
+import useAuthContext from "../context/AuthContext";
+import useForm from "../../../hooks/useForm";
 
 // Import the validation schema for the login form
-import { loginValidationSchema } from "../../utils/validation/auth/loginValidationSchema";
+import { loginValidationSchema } from "../validation/loginValidationSchema";
 
 export default function LoginForm() {
     const { t } = useTranslation('auth', 'errors');
     const navigate = useNavigate();
+    const location = useLocation();
     const { login, loading, error } = useAuthContext();
 
     const initialValues = {
@@ -23,11 +24,9 @@ export default function LoginForm() {
     const handleLogin = async (formData) => {
         const result = await login(formData);
 
-        console.log('Login result in form:', result);
         // Handle successful login
         if (result.success) {
-            // Redirect to dashboard
-            navigate(ROUTES.HOME);
+            navigate(pathAfterAuth(location), { replace: true });
         } 
     };
 

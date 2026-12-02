@@ -1,21 +1,20 @@
 import { useCallback, useEffect, useState } from "react";
-import RecipeService from "../../services/recipes/RecipeService";
+import RecipeService from "../services/RecipeService";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
-import { changeLanguage } from "i18next";
+import { useParams, useSearchParams } from "react-router-dom";
+import { supportedLocaleOr } from "../utils/recipePaths";
 
 export default function useRecipeDetail() {
     const { id } = useParams();
     const { i18n } = useTranslation();
+    const [searchParams] = useSearchParams();
 
     const [recipe, setRecipe] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [locale, setLocale] = useState(i18n.language);
+    const [locale, setLocale] = useState(supportedLocaleOr(searchParams.get('locale'), i18n.language));
 
     const fetchRecipe = useCallback(async (recipeId, requestedLocale) => {
-        console.log("fetchRecipe called with:", { recipeId, requestedLocale }); // Debug log
-
         if (!recipeId) {
             const errorMsg = 'Recipe ID is required to fetch recipe details';
             setError(errorMsg);            
@@ -27,11 +26,13 @@ export default function useRecipeDetail() {
 
         try {
             const result = await RecipeService.getRecipe(recipeId, requestedLocale);
-            console.log("fetchRecipe result:", result); // Debug log
-
 
             if (result.success) {
                 setRecipe(result.data);
+                const resolvedLocale = result.data.translation?.locale;
+                if (resolvedLocale && resolvedLocale !== requestedLocale) {
+                    setLocale(resolvedLocale);
+                }
                 return result.data;
             } else {
                 throw new Error(result.error?.message || 'Failed to load recipe');
@@ -84,7 +85,7 @@ export default function useRecipeDetail() {
             setError(err.message);
             throw err;
         }
-    })
+    }, []);
 
     return {
         recipe,

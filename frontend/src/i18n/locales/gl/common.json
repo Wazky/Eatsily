@@ -2,12 +2,27 @@
     "pages": {
         "home": "Inicio",
         "profile": "Perfil",
-        "settings": "Axustes"
+        "settings": "Axustes",
+        "recipes": "Receitas",
+        "myRecipes": "As miñas receitas",
+        "recipeDetail": "Detalle da receita",
+        "createRecipe": "Crear receita",
+        "editRecipe": "Editar receita",
+        "addTranslation": "Engadir idioma",
+        "libraries": "Bibliotecas",
+        "libraryDetail": "Biblioteca",
+        "userProfile": "Perfil de usuario",
+        "default": "Eatsily"
     },
     "lang": {
         "en": "Inglés",
         "es": "Castelán",
         "gl": "Galego"
+    },
+    "actions": {
+        "confirm": "Confirmar",
+        "cancel": "Cancelar",
+        "close": "Pechar"
     },
     "validation": {
         "fieldRequired": "{{field}} é obrigatorio",

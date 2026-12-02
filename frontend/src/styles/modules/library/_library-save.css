@@ -1,0 +1,105 @@
+/* ==========================================================================
+ * SAVE TO LIBRARY MODAL — built on top of .aa-modal
+ * ========================================================================== */
+
+.save-to-library {
+    display: flex;
+    flex-direction: column;
+}
+
+.save-to-library__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+.save-to-library__message {
+    margin: 0 0 1rem;
+    text-align: center;
+    color: var(--text-400);
+}
+
+.save-to-library__list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.save-to-library__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--text-500);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.save-to-library__item:hover {
+    transform: translateY(-1px);
+}
+
+.save-to-library__item.is-pending {
+    opacity: 0.6;
+}
+
+.save-to-library__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.save-to-library__name {
+    font-weight: 600;
+    color: var(--primary-500);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.save-to-library__count {
+    font-size: 12px;
+    color: var(--primary-400);
+}
+
+.save-to-library__mark {
+    flex-shrink: 0;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--primary-400);
+    border-radius: 4px;
+}
+
+.save-to-library__mark.bi-bookmark-fill {
+    color: var(--accent-500);
+}
+
+.save-to-library__check:focus-visible + .save-to-library__mark {
+    outline: 2px solid var(--accent-500);
+    outline-offset: 3px;
+}
+
+.save-to-library__new {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border: 2px dashed var(--text-500);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-500);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-to-library__new:hover {
+    background: rgba(244, 241, 222, 0.15);
+}

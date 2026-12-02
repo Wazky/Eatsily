@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import useSidebarContext from "../../../context/SideBarContext";
+import useSidebarContext from "../../../context/SidebarContext";
 import { upperFirst } from "../../../utils/helpers";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
@@ -9,7 +9,7 @@ export default function SidearItem({ icon, text, href, active, alert }) {
     const { isCollapsed } = useSidebarContext();
 
     return (
-    <li className={`rounded-2 p-1 m-2 is-hoverable ${active ? "bg-secondary-500" : ""} aa-txt-text`} >
+    <li className={`rounded-2 p-1 m-2 is-hoverable ${active ? "aa-bg-accent" : "aa-bg-background"} `} >
 
         {/* Link Component for navigation */}
         <Link className="nav-link" to={href}>
@@ -33,7 +33,7 @@ export default function SidearItem({ icon, text, href, active, alert }) {
 
         {/* Hover text for collapsed state */}
         {isCollapsed && (
-            <span className={`sidebar-item-hover-text ${active ? "bg-secondary-500" : "bg-primary-400"}`}>
+            <span className={`sidebar-item-hover-text ${active ? "aa-bg-accent" : "aa-bg-background"}`}>
                 {upperFirst(t(text))}
             </span>      
         )}

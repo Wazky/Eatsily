@@ -1,4 +1,4 @@
-import { positiveInteger, required } from "../../validationHelpers";
+import { positiveInteger, required } from "../../../../utils/validation/validationHelpers";
 
 const SERVNGS_FIELD_NAME = 'entities.recipe.labels.servings';
 

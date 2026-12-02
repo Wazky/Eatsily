@@ -1,4 +1,4 @@
-import AUTH_CONSTANTS from "../../constants/auth";
+import AUTH_CONSTANTS from "../constants";
 import { jwtDecode } from 'jwt-decode';
 
 class TokenManager {

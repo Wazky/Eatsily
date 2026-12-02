@@ -1,0 +1,54 @@
+/* ==========================================================================
+ * PUBLIC USER PROFILE (/user/:username)
+ * ========================================================================== */
+
+.user-profile__header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background: var(--text-500);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.user-profile__avatar {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--secondary-400);
+    color: var(--text-500);
+    font-size: 26px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-profile__username {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-500);
+    overflow-wrap: anywhere;
+}
+
+.user-profile__settings {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+.user-profile__own-hint {
+    margin: 0 0 1rem;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--primary-500);
+    color: var(--text-500);
+    font-size: 14px;
+}
+
+.user-profile__own-hint a {
+    color: var(--text-500);
+    font-weight: 700;
+}

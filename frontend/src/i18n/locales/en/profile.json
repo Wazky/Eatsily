@@ -1,0 +1,98 @@
+{
+    "account": {
+        "loading": "Loading account details...",
+        "error": "Your account details could not be loaded.",
+        "notAvailable": "Not available",
+        "edit": "Edit",
+        "info": {
+            "title": "Account information",
+            "username": "Username",
+            "email": "Email",
+            "created": "Created",
+            "changeEmail": "Change email"
+        },
+        "personal": {
+            "title": "Personal information",
+            "name": "Name",
+            "surname": "Surname"
+        },
+        "security": {
+            "title": "Security",
+            "password": "Password",
+            "changePassword": "Change password"
+        },
+        "preferences": {
+            "title": "Preferences",
+            "language": "Language",
+            "noLanguage": "No preference"
+        },
+        "danger": {
+            "title": "Danger zone",
+            "deleteTitle": "Delete account",
+            "deleteText": "Your account, recipes and libraries will be permanently deleted. This cannot be undone.",
+            "deleteButton": "Delete account"
+        },
+        "modals": {
+            "save": "Save",
+            "currentPassword": "Current password",
+            "personal": {
+                "title": "Edit personal information"
+            },
+            "email": {
+                "title": "Change email",
+                "newEmail": "New email",
+                "passwordHint": "For your security, confirm the change with your password."
+            },
+            "password": {
+                "title": "Change password",
+                "submit": "Change password",
+                "newPassword": "New password",
+                "confirmPassword": "Repeat the new password",
+                "rule": "At least 8 characters, with letters and numbers (no symbols).",
+                "mismatch": "The passwords do not match.",
+                "success": "Password changed. For your security, your sessions on other devices have been closed; you are still signed in here."
+            },
+            "preferences": {
+                "title": "Preferences",
+                "hint": "Saved in your account and applied every time you sign in. The language selector in the top bar only changes this browser."
+            },
+            "delete": {
+                "title": "Delete account",
+                "warning": "Your account, recipes and libraries will be permanently deleted (also from other users' libraries). This cannot be undone.",
+                "usernameLabel": "To confirm, type your username:",
+                "usernameMismatch": "The username does not match."
+            }
+        },
+        "errors": {
+            "generic": "Your changes could not be saved. Please try again.",
+            "VALIDATION": {
+                "REQUIRED_FIELD": "This field is required.",
+                "FIELD_TOO_LONG": "{{maxLength}} characters maximum.",
+                "INVALID_EMAIL_FORMAT": "The email is not valid.",
+                "INVALID_PASSWORD_FORMAT": "At least 8 characters, with letters and numbers (no symbols).",
+                "UNSUPPORTED_LOCALE": "Language not available."
+            },
+            "ACCOUNT": {
+                "EMAIL_ALREADY_EXISTS": "That email is already used by another account.",
+                "WRONG_PASSWORD": "The password is incorrect.",
+                "SAME_PASSWORD": "The new password must be different from the current one."
+            }
+        }
+    },
+    "userProfile": {
+        "publicLibraries_one": "{{count}} public library",
+        "publicLibraries_other": "{{count}} public libraries",
+        "loading": "Loading libraries...",
+        "ownHint": "This is how other users see your profile. Your private libraries are in",
+        "ownHintLink": "My libraries",
+        "accountSettings": "Account settings",
+        "empty": {
+            "title": "No public libraries",
+            "subtitle": "@{{username}} hasn't shared any library yet."
+        },
+        "notFound": {
+            "title": "User not found",
+            "subtitle": "There is no user called @{{username}}."
+        }
+    }
+}

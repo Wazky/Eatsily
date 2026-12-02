@@ -1,0 +1,103 @@
+{
+    "myLibraries": {
+        "count_one": "{{count}} biblioteca",
+        "count_other": "{{count}} bibliotecas",
+        "create": "Nova biblioteca",
+        "loading": "Cargando as túas bibliotecas..."
+    },
+    "grid": {
+        "empty": {
+            "title": "Aínda non tes bibliotecas",
+            "subtitle": "Agrupa receitas en coleccións para atopalas facilmente.",
+            "action": "Crear biblioteca"
+        }
+    },
+    "card": {
+        "recipes_one": "{{count}} receita",
+        "recipes_other": "{{count}} receitas",
+        "private": "Privada"
+    },
+    "detail": {
+        "loading": "Cargando biblioteca...",
+        "backToMine": "As miñas bibliotecas",
+        "backToProfile": "Perfil de @{{username}}",
+        "by": "de @{{username}}",
+        "empty": {
+            "title": "Esta biblioteca aínda non ten receitas",
+            "ownerSubtitle": "Garda receitas dende o seu detalle ou dende o menú ⋮ de cada tarxeta.",
+            "subtitle": "O seu autor aínda non engadiu receitas."
+        },
+        "notFound": {
+            "title": "Biblioteca non atopada",
+            "subtitle": "Non existe ou é privada.",
+            "action": "Ir ás miñas bibliotecas"
+        }
+    },
+    "save": {
+        "button": "Gardar en biblioteca",
+        "buttonShort": "Gardar",
+        "title": "Gardar en biblioteca",
+        "loading": "Cargando as túas bibliotecas...",
+        "empty": "Aínda non tes bibliotecas. Crea unha para gardar esta receita.",
+        "newLibrary": "Nova biblioteca",
+        "done": "Feito",
+        "error": "Non se puido gardar o cambio. Téntao de novo."
+    },
+    "actions": {
+        "edit": "Editar",
+        "makePublic": "Facer pública",
+        "makePrivate": "Facer privada",
+        "delete": "Eliminar",
+        "removeRecipe": "Quitar da biblioteca"
+    },
+    "form": {
+        "createTitle": "Nova biblioteca",
+        "editTitle": "Editar biblioteca",
+        "name": "Nome",
+        "namePlaceholder": "Ex.: Ceas rápidas",
+        "nameRequired": "O nome é obrigatorio",
+        "description": "Descrición",
+        "descriptionPlaceholder": "Para que é esta biblioteca? (opcional)",
+        "icon": "Icona",
+        "color": "Cor",
+        "visibility": "Visibilidade",
+        "private": "Privada",
+        "public": "Pública",
+        "privateHint": "Só ti podes vela.",
+        "publicHint": "Calquera pode vela no teu perfil. As túas receitas privadas seguen ocultas.",
+        "create": "Crear",
+        "save": "Gardar cambios",
+        "saveError": "Non se puido gardar a biblioteca. Téntao de novo."
+    },
+    "confirmations": {
+        "deleteLibrary": {
+            "title": "Eliminar esta biblioteca?",
+            "message": "As receitas que contén non se eliminarán.",
+            "confirmLabel": "Eliminar"
+        }
+    },
+    "icons": {
+        "bookmark": "Marcador",
+        "heart": "Corazón",
+        "star": "Estrela",
+        "basket": "Cesta",
+        "cup": "Bebida quente",
+        "egg": "Ovo frito",
+        "fire": "Lume",
+        "clock": "Reloxo",
+        "sun": "Sol",
+        "snow": "Neve",
+        "calendar": "Calendario",
+        "gift": "Agasallo"
+    },
+    "colors": {
+        "primary": "Azul mariño",
+        "secondary": "Terracota",
+        "accent": "Verde azulado",
+        "green": "Verde salvia",
+        "orange": "Laranxa",
+        "red": "Vermello",
+        "blue": "Azul",
+        "gray": "Gris"
+    }
+}

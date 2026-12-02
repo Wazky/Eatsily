@@ -44,14 +44,15 @@ export function LunchBoxBadge() {
     );
 }
 
-export function PrivateBadge() {
+export function PrivateIndicator() {
     const { t } = useTranslation("recipes");
+    const label = t("recipeList.recipeGrid.recipeCard.privacy.private");
 
     return (
-    <span className="badge badge-private">
-        <i className="bi bi-lock-fill me-1"></i>
-        {t("recipeList.recipeGrid.recipeCard.privacy.private")}
-    </span>        
+    <span className="recipe-card__private-indicator">
+        <i className="bi bi-lock-fill" aria-hidden="true"></i>
+        <span className="recipe-card__private-tooltip">{label}</span>
+    </span>
     );
 }
 
@@ -61,8 +62,24 @@ export function ClockIcon() {
     return <i className="bi bi-clock meta-icon" />;
 }
 
+export function ActiveTimeIcon() {
+    return <i className="bi bi-lightning-charge-fill meta-icon" />;
+}
+
+export function TotalTimeIcon() {
+    return <i className="bi bi-clock-history meta-icon" />;
+}
+
 export function ServingsIcon() {
     return <i className="bi bi-people meta-icon" />;
+}
+
+export function IngredientsIcon() {
+    return <i className="bi bi-basket meta-icon" />;
+}
+
+export function StepsIcon() {
+    return <i className="bi bi-list-ol meta-icon" />;
 }
 
 // ─── Footer Section ────────────────────────────────────────────────────────  

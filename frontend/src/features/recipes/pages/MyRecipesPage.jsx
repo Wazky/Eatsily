@@ -1,11 +1,15 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constants/routes";
-import RecipeGrid from "../../components/recipe/list/Recipegrid";
-import useMyRecipes from "../../hooks/recipes/useMyRecipes";
+import { ROUTES } from "../../../constants/routes";
+import RecipeGrid from "../components/list/RecipeGrid";
+import useMyRecipes from "../hooks/useMyRecipes";
+import ConfirmModal from "../../../shared/components/ConfirmModal";
+import SaveToLibraryModal from "../../library/components/SaveToLibraryModal";
 
 export default function MyRecipesPage() {
     const { t } = useTranslation("recipes");
+    const { t: tLibrary } = useTranslation("library");
     const navigate = useNavigate();
     const {
         recipes,
@@ -15,8 +19,16 @@ export default function MyRecipesPage() {
         toggleRecipeVisibility
     } = useMyRecipes();
 
-    const handleDelete = async (recipeId) => {
-        if (!window.confirm("Are you sure you want to delete this recipe?")) return;
+    const [recipeToDelete, setRecipeToDelete] = useState(null);
+    const [recipeToSave, setRecipeToSave] = useState(null);
+
+    const handleDelete = (recipeId) => {
+        setRecipeToDelete(recipeId);
+    };
+
+    const confirmDelete = async () => {
+        const recipeId = recipeToDelete;
+        setRecipeToDelete(null);
         await deleteRecipe(recipeId);
     };
 
@@ -25,6 +37,11 @@ export default function MyRecipesPage() {
     };
 
     const getActions = (recipe) => [
+        {
+            label: tLibrary("save.button"),
+            icon: "bi bi-bookmark-plus",
+            onClick: () => setRecipeToSave(recipe.id)
+        },
         {
             label: t("recipeList.recipeGrid.recipeCard.actions.edit"),
             icon: "bi bi-pencil",
@@ -63,12 +80,30 @@ export default function MyRecipesPage() {
 
         { loading
             ? <p className="loading-text">{t("loadingYourRecipes")}</p>
-            : <RecipeGrid 
+            : <RecipeGrid
                 recipes={recipes}
                 getActions={getActions}
                 emptyState="myRecipes"
             />
         }
+
+        <ConfirmModal
+            open={recipeToDelete !== null}
+            icon="bi-trash"
+            variant="danger"
+            title={t("confirmations.deleteRecipe.title")}
+            message={t("confirmations.deleteRecipe.message")}
+            confirmLabel={t("confirmations.deleteRecipe.confirmLabel")}
+            onConfirm={confirmDelete}
+            onCancel={() => setRecipeToDelete(null)}
+        />
+
+        {recipeToSave !== null && (
+            <SaveToLibraryModal
+                recipeId={recipeToSave}
+                onClose={() => setRecipeToSave(null)}
+            />
+        )}
 
     </div>
     );

@@ -1,11 +1,31 @@
 import { useTranslation } from "react-i18next";
-import { upperFirst, validationMessage } from "../../../utils/helpers";
+import { upperFirst, validationMessage } from "../../../../utils/helpers";
+import ImageUploadField from "./ImageUploadField";
+
+const DIFFICULTY_OPTIONS = [
+    { value: 'none',   labelKey: 'recipeLabels.difficulty.none' },
+    { value: 'easy',   labelKey: 'recipeLabels.difficulty.easy' },
+    { value: 'medium', labelKey: 'recipeLabels.difficulty.medium' },
+    { value: 'hard',   labelKey: 'recipeLabels.difficulty.hard' }
+];
 
 export default function Step1BasicInfo({ formData, errors, updateField }) {
     const { t } = useTranslation("recipes");
 
     return (
         <div className="wizard-step-content">
+
+            {/* Cover Image */}
+            <div className="mb-3">
+                <WizardFormGroup
+                    labelTitle={t("recipeLabels.image")}
+                >
+                    <ImageUploadField
+                        imagePath={formData.imagePath}
+                        onChange={(path) => updateField("imagePath", path)}
+                    />
+                </WizardFormGroup>
+            </div>
 
             {/* Title */}
             <div className="mb-3">
@@ -44,26 +64,26 @@ export default function Step1BasicInfo({ formData, errors, updateField }) {
                 </WizardFormGroup>                
             </div>
 
-            {/* Difficulty, Servings and Times */}
+            {/* Difficulty and Servings */}
             <div className="row g-3 mb-3">
-                <div className="col-md-3">
-                    
+                <div className="col-md-9">
+
                     {/* Difficulty */}
                     <WizardFormGroup
                         labelTitle={t("recipeLabels.difficulty.label")}
                     >
-                        <select
-                            className={`form-select aa-input`}
-                            value={formData.difficulty}
-                            onChange={e => updateField("difficulty", e.target.value)}
-                        >
-                            {/* Obtain difficulty options from backend ? */}
-                            <option disabled value=""> {t("recipeCreate.wizard.form.placeholders.difficulty")} </option>
-                            <option value="none"> {t("recipeLabels.difficulty.none")} </option>
-                            <option value="easy"> {t("recipeLabels.difficulty.easy")} </option>
-                            <option value="medium"> {t("recipeLabels.difficulty.medium")} </option>
-                            <option value="hard"> {t("recipeLabels.difficulty.hard")} </option>
-                        </select>
+                        <div className="difficulty-group">
+                            {DIFFICULTY_OPTIONS.map(option => (
+                                <button
+                                    key={option.value}
+                                    type="button"
+                                    className={`difficulty-btn difficulty-btn--${option.value} ${formData.difficulty === option.value ? 'is-active' : ''}`}
+                                    onClick={() => updateField('difficulty', option.value)}
+                                >
+                                    {t(option.labelKey)}
+                                </button>
+                            ))}
+                        </div>
                     </WizardFormGroup>
                 </div>
 
@@ -73,57 +93,34 @@ export default function Step1BasicInfo({ formData, errors, updateField }) {
                         labelTitle={t("recipeLabels.servings")}
                         required
                     >
-                        <input
-                            type="number"
-                            className={`form-control aa-input ${errors.servings ? 'is-invalid' : ''}`}
-                            min={1}
-                            value={formData.servings}
-                            onChange={e => updateField('servings', parseInt(e.target.value))}
-                        />
+                        <div className="servings-stepper">
+                            <button
+                                type="button"
+                                className="servings-stepper__btn"
+                                onClick={() => updateField('servings', s => Math.max(1, (s || 1) - 1))}
+                            >
+                                <i className="bi bi-dash"></i>
+                            </button>
+
+                            <input
+                                type="number"
+                                className={`form-control aa-input servings-stepper__input ${errors.servings ? 'is-invalid' : ''}`}
+                                min={1}
+                                value={formData.servings}
+                                onChange={e => updateField('servings', parseInt(e.target.value))}
+                            />
+
+                            <button
+                                type="button"
+                                className="servings-stepper__btn"
+                                onClick={() => updateField('servings', s => (s || 0) + 1)}
+                            >
+                                <i className="bi bi-plus"></i>
+                            </button>
+                        </div>
 
                         {errors.servings && <ErrorMessage error={errors.servings} />}
 
-                    </WizardFormGroup>
-                </div>
-
-                {/* Preparation Time */}
-                <div className="col-md-3">
-                    <WizardFormGroup
-                        labelTitle={t("recipeLabels.preparationTime")}
-                        required
-                    >
-                        <div className={`input-group ${errors.preparationTime ? 'is-invalid' : ''}`}>
-                            <input
-                                type="number"
-                                className={`form-control aa-input ${errors.preparationTime ? 'is-invalid' : ''}`}
-                                min={1}
-                                value={formData.preparationTime}
-                                onChange={e => updateField('preparationTime', parseInt(e.target.value))}
-                            />
-                            <span className="input-group-text aa-input-addon">min</span>
-
-                        </div>   
-
-                        { errors.preparationTime && <ErrorMessage error={errors.preparationTime} />}
-                        
-                    </WizardFormGroup>
-                </div>
-
-                {/* Cooking Time */}                    
-                <div className="col-md-3">
-                    <WizardFormGroup
-                        labelTitle={t("recipeLabels.cookingTime")}
-                    >
-                        <div className="input-group">
-                            <input
-                                type="number"
-                                className="form-control aa-input"
-                                min={1}
-                                value={formData.cookingTime}
-                                onChange={e => updateField('cookingTime', parseInt(e.target.value))}
-                            />
-                            <span className="input-group-text aa-input-addon">min</span>
-                        </div>
                     </WizardFormGroup>
                 </div>
 

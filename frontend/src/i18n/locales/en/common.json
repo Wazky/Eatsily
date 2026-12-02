@@ -7,12 +7,22 @@
         "myRecipes": "My Recipes",
         "recipeDetail": "Recipe Detail",
         "createRecipe": "Create Recipe",
-        "editRecipe": "Edit Recipe"
+        "editRecipe": "Edit Recipe",
+        "addTranslation": "Add Language",
+        "libraries": "Libraries",
+        "libraryDetail": "Library",
+        "userProfile": "User Profile",
+        "default": "Eatsily"
     },
     "lang": {
         "en": "English",
         "es": "Spanish",
         "gl": "Galician"
+    },
+    "actions": {
+        "confirm": "Confirm",
+        "cancel": "Cancel",
+        "close": "Close"
     },
     "sidebar": {
         "sections": {
@@ -56,7 +66,6 @@
                 "description": "description",
                 "difficulty": "difficulty",
                 "servings": "servings",
-                "preparationTime": "preparation time",
                 "ingredients": "ingredients",
                 "steps": "steps"
             }

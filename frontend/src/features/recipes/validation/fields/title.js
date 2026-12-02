@@ -1,4 +1,4 @@
-import { required, minLength, maxLength } from "../../validationHelpers";
+import { required, minLength, maxLength } from "../../../../utils/validation/validationHelpers";
 
 const TITLE_FIELD_NAME = 'entities.recipe.labels.title';
 const TITLE_MIN_LENGTH = 3;

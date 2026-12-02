@@ -22,18 +22,18 @@ El proyecto está configurado para poder ejecutar la aplicación sin tener que
 realizar ninguna configuración adicional salvo tener disponible un servidor
 MySQL en local.
 
-Los ficheros del proyecto `db/mysql.sql` y 'db/mysql-with-inserts.sql' contienen
+La carpeta `db/init/` contiene, en ficheros numerados que se cargan en orden,
 todas las consultas necesarias para crear la base de datos y el usuario
-requeridos, con o sin datos de ejemplo, respectivamente. Por lo tanto, podemos
-configurar inicialmente la base de datos con cualquiera de los siguientes
-comandos (desde la raíz el proyecto):
+requeridos, con datos de ejemplo. Por lo tanto, podemos configurar
+inicialmente la base de datos con el siguiente comando (desde la carpeta
+`backend/`; **borra la base de datos `eatsily` si ya existe**):
 
-* Sin datos: `mysql -u root -p < db/mysql.sql`
-* Con datos: `mysql -u root -p < db/mysql-with-inserts.sql`
+`cat db/init/*.sql | mysql -u root -p`
 
 Una vez configurada la base de datos podemos lanzar la ejecución con el comando:
 
 `mvn -Prun -DskipTests=true package cargo:run`
+
 mvn -Prun "-Dmaven.test.skip=true" package cargo:run
 
 La aplicación se servirá en la URL local: http://localhost:9080/DAAExample

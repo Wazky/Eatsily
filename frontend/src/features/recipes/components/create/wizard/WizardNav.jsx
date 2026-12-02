@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 export default function WizardNav({
     currentStep,
     totalSteps,
+    firstStep = 0,
     onNext,
     onPrev,
     onCancel,
@@ -10,7 +11,7 @@ export default function WizardNav({
     loading
 }) {
     const { t } = useTranslation("recipes");
-    const isFirst = currentStep === 0;
+    const isFirst = currentStep === firstStep;
     const isLast = currentStep === totalSteps;
 
     return (

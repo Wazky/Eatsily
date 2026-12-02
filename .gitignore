@@ -1,6 +1,13 @@
 # Compiled files
 **/target/
 /backend/servers/
+/backend/uploads/
 
 # IDE / tooling
 .idea/
+.vscode/
+
+# System
+*.log
+.DS_Store
+Thumbs.db

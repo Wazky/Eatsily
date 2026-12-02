@@ -1,0 +1,13 @@
+{
+    "hero": {
+        "title": "What shall we cook today?",
+        "placeholder": "Search recipes...",
+        "submit": "Search"
+    },
+    "recent": {
+        "title": "Recent recipes",
+        "viewAll": "View all",
+        "loading": "Loading recipes...",
+        "error": "Recipes could not be loaded."
+    }
+}

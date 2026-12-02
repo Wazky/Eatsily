@@ -93,6 +93,15 @@ export const validators = {
         );
     },
 
+    stepFieldErrors: (value) => {
+        if (!Array.isArray(value)) return [];
+
+        return value.map(step => ({
+            description: !step.description || step.description.trim() === '',
+            duration: step.type === 'WAIT' && !(Number(step.durationMinutes) > 0)
+        }));
+    },
+
 };
 
 export default validators;

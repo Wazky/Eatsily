@@ -1,0 +1,400 @@
+package es.uvigo.esei.tfg.recipes.RecipeStep;
+
+import es.uvigo.esei.tfg.recipes.Recipe.RecipeRepository;
+
+import static java.util.Objects.requireNonNull;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Logger;
+
+import es.uvigo.esei.tfg.recipes.RecipeStep.RecipeStepDAO;
+import es.uvigo.esei.tfg.recipes.RecipeStep.RecipeStepTranslationDAO;
+import es.uvigo.esei.tfg.recipes.Recipe.Recipe;
+import es.uvigo.esei.tfg.recipes.RecipeStep.RecipeStep;
+import es.uvigo.esei.tfg.recipes.RecipeStep.RecipeStepTranslation;
+import es.uvigo.esei.tfg.recipes.Recipe.StepTimeAggregate;
+import es.uvigo.esei.tfg.common.exceptions.DAOException;
+import es.uvigo.esei.tfg.common.persistence.BaseRepository;
+
+/**
+ * Repository for {@link RecipeStep} domain objects.
+ *
+ * <p>Coordinates {@link RecipeStepDAO} and {@link RecipeStepTranslationDAO} so a step and its
+ * translations are exposed as a single aggregate and persisted atomically on save/update.
+ * Designed to be used both directly by the service layer (for per-step CRUD endpoints) and
+ * by {@link RecipeRepository} as the owner of the step collection of a recipe.</p>
+ */
+public class RecipeStepRepository extends BaseRepository {
+    private static final Logger LOG = Logger.getLogger(RecipeStepRepository.class.getName());
+
+    private final RecipeStepDAO recipeStepDAO;
+    private final RecipeStepTranslationDAO recipeStepTranslationDAO;
+
+    public RecipeStepRepository() {
+        this(new RecipeStepDAO(), new RecipeStepTranslationDAO());
+    }
+
+    public RecipeStepRepository(RecipeStepDAO recipeStepDAO, RecipeStepTranslationDAO recipeStepTranslationDAO) {
+        this.recipeStepDAO = requireNonNull(recipeStepDAO, "recipeStepDAO cannot be null");
+        this.recipeStepTranslationDAO = requireNonNull(recipeStepTranslationDAO, "recipeStepTranslationDAO cannot be null");
+    }
+
+    //============     READ     ============
+
+    public RecipeStep findById(long stepId)
+    throws DAOException, IllegalArgumentException {
+        return findById(stepId, null);
+    }
+
+    /**
+     * Finds a step by its id, optionally filtering translations by locale.
+     * 
+     * @param stepId the id of the step to find
+     * @param locale the locale to filter translations. If {@code null}, all translations will be loaded.
+     * @return the step with the given id, including its translations filtered by locale if specified
+     * @throws DAOException if a data access error occurs 
+     * @throws IllegalArgumentException if no step with the given id exists
+     */
+    public RecipeStep findById(long stepId, String locale)    
+    throws DAOException, IllegalArgumentException {
+        final RecipeStep step = recipeStepDAO.get(stepId);
+        step.setTranslations(loadTranslations(stepId, locale));
+        return step;
+    }
+
+    /**
+     * Finds all steps for a given recipe, optionally filtering translations by locale.
+     * 
+     * @param recipeId the id of the recipe for which to find steps
+     * @param locale the locale to filter translations. If {@code null}, all translations will be loaded.
+     * @return the steps for the given recipe, including their translations filtered by locale if specified
+     * @throws DAOException if a data access error occurs
+     */
+    public List<RecipeStep> findByRecipeId(long recipeId, String locale)
+    throws DAOException {
+        final List<RecipeStep> steps = recipeStepDAO.getByRecipeId(recipeId);
+        if (steps.isEmpty()) return steps;
+
+        if (locale == null) {
+            attachAllTranslations(steps);
+        } else {
+            attachTranslationsForLocale(steps, recipeId, locale);
+        }
+        return steps;
+    }
+
+    /**
+      * Sums durations of all steps of the given recipes, grouped by recipe id, and counts their steps.
+      * Returns a map of recipe id to duration aggregate ({@link StepTimeAggregate}) for that recipe.
+      *
+      * @param recipeIds the ids of the recipes for which to sum step durations
+      * @return a map where keys are recipe ids and values are StepTimeAggregate instances containing summed durations for each step type and the step count
+      * @throws DAOException if a data access error occurs while summing durations
+      */
+    public Map<Long, StepTimeAggregate> sumDurationByRecipeIds(Collection<Long> recipeIds)
+    throws DAOException {
+        return recipeStepDAO.sumDurationByRecipeIds(recipeIds);
+    }
+
+    //============     WRITE     ============
+
+    /**
+     * Saves a new step along with its translations. The step and its translations will be persisted in a single transaction.
+     * 
+     * @param step the step to save, including its translations. 
+     *              The step's id will be ignored and generated by the database. 
+     *              Each translation's id will also be ignored, but their stepId will be set to the generated id of the step.
+     * @return the saved step
+     * @throws DAOException if a data access error occurs
+     * @throws IllegalArgumentException if the step is null
+     */
+    public RecipeStep save(RecipeStep step)
+    throws DAOException, IllegalArgumentException {
+        requireNonNull(step, "RecipeStep cannot be null");
+
+        Connection conn = null;
+        try {
+            conn = recipeStepDAO.getConnection(null);
+            conn.setAutoCommit(false);
+
+            final RecipeStep persistedRecipeStep = recipeStepDAO.create(step, conn);
+
+            if (step.getTranslations() != null) {
+                for (RecipeStepTranslation translation : step.getTranslations()) {
+                    translation.setStepId(persistedRecipeStep.getId());
+                    recipeStepTranslationDAO.create(translation, conn);
+                }
+            }
+
+            conn.commit();
+            LOG.info("RecipeStep with id " + persistedRecipeStep.getId() + " saved successfully");
+            return persistedRecipeStep;
+
+        } catch (SQLException | DAOException e) {
+            rollback(conn, e);
+            throw new DAOException(e);
+        } finally {
+            closeConnection(conn);
+        }
+    }
+
+    public List<RecipeStep> saveAllForRecipe(List<RecipeStep> steps, long recipeId)
+    throws DAOException, IllegalArgumentException {
+        return saveAllForRecipe(steps, recipeId, null);
+    }
+
+    /**
+     * Persists a batch of steps for a given recipe in a single transaction. Each step's
+     * recipe reference is overwritten with the provided {@code recipeId} before persisting,
+     * and the generated step id is propagated to its translations.
+     *
+     * <p>Designed for the recipe-creation flow: a caller that has just persisted a recipe
+     * can drop in the list of steps prepared from the request and have them all persisted
+     * atomically together.</p>
+     *
+     * @param steps the steps to persist. May contain translations.
+     * @param recipeId the id of the recipe the steps belong to.
+     * @param externalConnection optional connection to enroll into a wider transaction.
+     *                           If {@code null}, this method opens and commits its own.
+     * @return the list of persisted steps, with generated ids set.
+     * @throws DAOException if a data access error occurs while saving the steps or their translations
+     * @throws IllegalArgumentException if the steps list is null or empty
+     */    
+    public List<RecipeStep> saveAllForRecipe(List<RecipeStep> steps, long recipeId, Connection externalConnection)
+    throws DAOException, IllegalArgumentException {
+        if (steps == null || steps.isEmpty()) return new LinkedList<>();
+
+        final boolean isExternal = externalConnection != null;
+        Connection conn = null;
+        try {
+            conn = (externalConnection != null) ? externalConnection : recipeStepDAO.getConnection(null);
+            if (!isExternal) conn.setAutoCommit(false);
+
+            final Recipe recipeStub = new Recipe(recipeId);
+            final List<RecipeStep> persistedSteps = new LinkedList<>();
+
+            for (RecipeStep step : steps) {
+                step.setRecipe(recipeStub);
+                recipeStepDAO.create(step, conn);
+                persistedSteps.add(step);
+
+                if (step.getTranslations() != null) {
+                    for (RecipeStepTranslation translation : step.getTranslations()) {
+                        translation.setStepId(step.getId());
+                        recipeStepTranslationDAO.create(translation, conn);
+                    }
+                }
+            }
+
+            if (!isExternal) {
+                conn.commit();
+                LOG.info("All RecipeSteps for recipe id " + recipeId + " saved successfully");
+            }
+            return persistedSteps;
+
+        } catch (SQLException | DAOException e) {
+            if (!isExternal) rollback(conn, e);
+            throw new DAOException(e);
+        } finally {
+            if (!isExternal) closeConnection(conn);
+        }
+    }
+
+    /**
+     * Updates an existing step and its translations. The step to update is identified by the id field of the provided {@code step}.
+     * 
+     * @param step the step to update, including its translations. The step's id must correspond to an existing step in the database.
+     * @return the updated step 
+     * @throws DAOException if a data access error occurs while updating the step or its translations
+     * @throws IllegalArgumentException if the provided step is null, has invalid data, or no existing step is found with the given id
+     */
+    public RecipeStep update(RecipeStep step)
+    throws DAOException, IllegalArgumentException {
+        requireNonNull(step, "RecipeStep cannot be null");
+
+        Connection conn = null;
+        try {
+            conn = recipeStepDAO.getConnection(null);
+            conn.setAutoCommit(false);
+
+            recipeStepDAO.update(step, conn);
+
+            final Map<String, RecipeStepTranslation> existingTranslationsByLocale = new HashMap<>();
+            for (RecipeStepTranslation existingTranslation : recipeStepTranslationDAO.getByStepId(step.getId())) {
+                existingTranslationsByLocale.put(existingTranslation.getLocale(), existingTranslation);
+            }
+
+            if (step.getTranslations() != null) {
+                for (RecipeStepTranslation translation : step.getTranslations()) {
+                    translation.setStepId(step.getId());
+                    if (existingTranslationsByLocale.containsKey(translation.getLocale())) {
+                        recipeStepTranslationDAO.update(translation, conn);
+                    } else {
+                        recipeStepTranslationDAO.create(translation, conn);
+                    }
+                }
+            }
+
+            conn.commit();
+            LOG.info("RecipeStep with id " + step.getId() + " updated successfully");
+            return step;
+
+        } catch (SQLException | DAOException e) {
+            rollback(conn, e);
+            throw new DAOException(e);
+        } finally {
+            closeConnection(conn);
+        }
+    }
+
+
+    /**
+     * Replaces all translations of all steps of a recipe for a given locale. Creates the
+     * translation if it doesn't exist, updates it if it does. All within a single transaction.
+     *
+     * @param stepTranslations the translations to reconcile. All must have a valid stepId and locale.
+     * @param externalConnection optional connection to enroll into a wider transaction.
+     */
+    public void reconcileTranslationsForLocale(List<RecipeStepTranslation> stepTranslations, Connection externalConnection)
+    throws DAOException, IllegalArgumentException {
+        if (stepTranslations == null || stepTranslations.isEmpty()) return;
+
+        final boolean isExternal = externalConnection != null;
+        Connection conn = null;
+        try {
+            conn = (externalConnection != null) ? externalConnection : recipeStepDAO.getConnection(null);
+            if (!isExternal) conn.setAutoCommit(false);
+
+            for (RecipeStepTranslation translation : stepTranslations) {
+                final RecipeStepTranslation existing = recipeStepTranslationDAO.getByStepIdAndLocale(
+                    translation.getStepId(), translation.getLocale());
+                if (existing != null) {
+                    recipeStepTranslationDAO.update(translation, conn);
+                } else {
+                    recipeStepTranslationDAO.create(translation, conn);
+                }
+            }
+
+            if (!isExternal) conn.commit();
+
+        } catch (SQLException | DAOException e) {
+            if (!isExternal) rollback(conn, e);
+            throw new DAOException(e);
+        } finally {
+            if (!isExternal) closeConnection(conn);
+        }
+    }
+
+   //============     DELETE     ============
+
+    /**
+     * Deletes a step by its id. Its translations are cascade-deleted by the database.
+     *
+     * @param stepId the id of the step to delete
+      * @throws DAOException if a data access error occurs while deleting the step
+     * @throws IllegalArgumentException if no step with the given id exists
+     */
+    public void delete(long stepId)
+    throws DAOException, IllegalArgumentException {
+        recipeStepDAO.delete(stepId);
+    }
+
+    public void deleteByRecipeId(long recipeId)
+    throws DAOException, IllegalArgumentException {
+        deleteByRecipeId(recipeId, null);
+    }    
+
+    /**
+     * Deletes all steps of a recipe. Their translations are cascade-deleted by the database.
+     *
+     * @param recipeId the id of the recipe whose steps are to be deleted.
+     * @param externalConnection optional connection to enroll into a wider transaction.
+     * @throws DAOException if a data access error occurs while deleting the steps
+     * @throws IllegalArgumentException if no recipe with the given id exists
+     */
+    public void deleteByRecipeId(long recipeId, Connection externalConnection)
+    throws DAOException, IllegalArgumentException {
+        recipeStepDAO.deleteByRecipeId(recipeId, externalConnection);
+    }
+
+    public void deleteTranslationsByRecipeIdAndLocale(long recipeId, String locale)
+    throws DAOException, IllegalArgumentException {
+        deleteTranslationsByRecipeIdAndLocale(recipeId, locale, null);
+    } 
+
+    /**
+     * Deletes all translations of all steps of a recipe for a given locale.
+     *
+     * @param recipeId the id of the recipe whose step translations are to be deleted
+     * @param locale the locale of the translations to delete
+     * @param externalConnection optional connection to enroll into a wider transaction.
+     * @throws DAOException if a data access error occurs while deleting the translations
+     * @throws IllegalArgumentException if no recipe with the given id exists or if locale is null/empty
+     */
+    public void deleteTranslationsByRecipeIdAndLocale(long recipeId, String locale, Connection externalConnection)
+    throws DAOException, IllegalArgumentException {
+        recipeStepTranslationDAO.deleteByRecipeIdAndLocale(recipeId, locale, externalConnection);
+    }   
+
+    //============     INTERNAL HELPERS     ============
+
+    /**
+     * Loads translations of a single step, optionally filtered by locale.
+     */
+    private List<RecipeStepTranslation> loadTranslations(long stepId, String locale)
+    throws DAOException {
+        if (locale == null) {
+            return new ArrayList<>(recipeStepTranslationDAO.getByStepId(stepId));
+        }
+        
+        final List<RecipeStepTranslation> translations = new ArrayList<>();
+        final RecipeStepTranslation translation = recipeStepTranslationDAO.getByStepIdAndLocale(stepId, locale);
+        
+        if (translation != null) translations.add(translation);
+        
+        return translations;
+    }
+
+    /**
+     * Hydrates the given steps with their translations for the specified locale.
+     * 
+     * @param steps the steps to attach translations to
+     * @throws DAOException if a data access error occurs while loading translations
+     */
+    private void attachAllTranslations(List<RecipeStep> steps)
+    throws DAOException {
+        for (RecipeStep step : steps) {
+            step.setTranslations(new ArrayList<>(recipeStepTranslationDAO.getByStepId(step.getId())));
+        }
+    }
+
+    /**
+     * Hydrates the given steps with their translations for the specified locale.
+     * 
+     * @param steps the steps to attach translations to
+     * @param recipeId the id of the recipe to which the steps belong
+     * @param locale the locale for which to load translations
+     * @throws DAOException if a data access error occurs while loading translations
+     */
+    private void attachTranslationsForLocale(List<RecipeStep> steps, long recipeId, String locale)
+    throws DAOException {
+        final List<RecipeStepTranslation> translations = recipeStepTranslationDAO.getByRecipeIdAndLocale(recipeId, locale);
+
+        final Map<Long, List<RecipeStepTranslation>> translationsByStep = new HashMap<>();
+        for (RecipeStepTranslation translation : translations) {
+            translationsByStep.computeIfAbsent(translation.getStepId(), k -> new LinkedList<>()).add(translation);
+        }
+
+        for (RecipeStep step : steps) {
+            step.setTranslations(translationsByStep.getOrDefault(step.getId(), new ArrayList<>()));
+        }
+    }
+
+}

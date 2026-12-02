@@ -2,11 +2,10 @@
     "recipeLabels": {
         "title": "Title",
         "description": "Description",
-        "preparationTime": "Preparation Time",
-        "cookingTime": "Cooking Time",
+        "image": "Cover image",
         "difficulty": {
             "label": "Difficulty",
-            "none": "None",
+            "none": "N/A",
             "easy": "Easy",
             "medium": "Medium",
             "hard": "Hard"
@@ -28,10 +27,23 @@
         "unit": "Unit",
         "notes": "Notes"
     },
+
+    "allergenLabels": {
+        "title": "Allergens",
+        "preview": "This recipe will contain:",
+        "none": "No allergens added yet."
+    },
     
     "stepLabels": {
         "title": "Step Title",
-        "instruction": "Instruction"
+        "instruction": "Instruction",
+        "duration": "Duration",
+        "type": {
+            "label": "Type",
+            "preparation": "Preparation",
+            "cooking": "Cooking",
+            "wait": "Wait"
+        }
     },
 
     "createNewRecipe": "Create New Recipe",
@@ -54,7 +66,6 @@
                 "placeholders": {
                     "title": "Enter recipe title",
                     "description": "Enter recipe description",
-                    "difficulty": "Select difficulty",
                     "ingredientName": "Enter ingredient name",
                     "unit": "Select unit",
                     "note": "Enter note",
@@ -74,12 +85,24 @@
                 "lunchbox": {
                     "title": "Is this recipe suitable for a lunchbox?",
                     "desc": "Mark this option if your recipe is designed to be packed in a lunchbox, making it perfect for on-the-go meals."
-                }
+                },
+                "errors": {
+                    "waitDuration": "Wait steps require a duration greater than 0",
+                    "imageUpload": "Could not upload the image. Check the file type (JPG, PNG, WEBP) and size (max 5MB).",
+                    "save": "Something went wrong while saving the recipe. Please try again."
+                },
+                "image": {
+                    "upload": "Upload image",
+                    "uploading": "Uploading..."
+                },
+                "notTranslated": "Not yet translated in this language — click to add the text."
             },
             "actions": {
                 "addIngredient": "Add Ingredient",
                 "addStep": "Add Step",
-                "remove": "Remove"
+                "remove": "Remove",
+                "removeImage": "Remove image",
+                "save": "Save"
             },
             "nav": {
                 "previous": "Previous",
@@ -99,6 +122,24 @@
         "myRecipes": "Your culinary creations ({{count}})",
         "loadingRecipes": "Loading recipes...",
         "loadingYourRecipes": "Loading your recipes...",
+
+        "search": {
+            "placeholder": "Search by title...",
+            "submit": "Search",
+            "clear": "Clear search",
+            "language": "Recipe language",
+            "filters": "Filters",
+            "panel": {
+                "ingredients": "Contains all these ingredients",
+                "removeIngredient": "Remove {{name}}",
+                "excludeAllergens": "Without allergens",
+                "maxTime": "Max. total time",
+                "maxMinutes": "≤ {{count}} min",
+                "maxHours": "≤ {{count}} h",
+                "other": "Other",
+                "clear": "Clear filters"
+            }
+        },
 
         "recipeGrid": {
             "emptyGrid": {
@@ -120,7 +161,12 @@
             "recipeCard": {
                 "metadata": {
                     "servings": "{{count}} servings",
-                    "totalTime": "{{time}} mins"
+                    "activeTime": "{{time}} min active",
+                    "totalTime": "{{time}} min total",
+                    "ingredients_one": "{{count}} ingredient",
+                    "ingredients_other": "{{count}} ingredients",
+                    "steps_one": "{{count}} step",
+                    "steps_other": "{{count}} steps"
                 },
                 "privacy": {
                     "private": "Private",
@@ -136,19 +182,60 @@
         }       
     },
     
+    "confirmations": {
+        "deleteRecipe": {
+            "title": "Delete Recipe",
+            "message": "Are you sure you want to delete this recipe? This action cannot be undone.",
+            "confirmLabel": "Delete"
+        },
+        "makePublic": {
+            "title": "Make Recipe Public",
+            "message": "This recipe will become visible to everyone. Continue?",
+            "confirmLabel": "Make Public"
+        },
+        "makePrivate": {
+            "title": "Make Recipe Private",
+            "message": "This recipe will only be visible to you. Continue?",
+            "confirmLabel": "Make Private"
+        },
+        "changeLocale": {
+            "title": "Change Recipe Language",
+            "message": "Switching the language now will clear the title, description, ingredients and steps you've entered so far. Continue?",
+            "confirmLabel": "Change Language"
+        },
+        "stepsAffectOtherLocales": {
+            "title": "This Affects Other Languages",
+            "message": "Steps are shared across all languages of this recipe. Adding or removing a step will leave it untranslated in the recipe's other languages until you edit them too. Continue?",
+            "confirmLabel": "Save Anyway"
+        }
+    },
+
     "recipeDetail": {
+        "backButton": "Back",
         "actions": {
             "edit": "Edit Recipe",
             "delete": "Delete Recipe",
             "makePrivate": "Make Private",
-            "makePublic": "Make Public"
+            "makePublic": "Make Public",
+            "addLanguage": "Add language",
+            "changeLanguage": "Change language"
         },
+        "toggleVisibilityError": "Something went wrong while updating the recipe's visibility. Please try again.",
+        "deleteError": "Something went wrong while deleting the recipe. Please try again.",
         "noDescription": "No description provided for this recipe.",
         "metadata": {
             "servings": "Servings:  ",
-            "prepTime": "Prep time: {{time}} mins",
-            "cookingTime": "Cooking time: {{time}} mins",
-            "totalTime": "Total time: {{time}} mins"
+            "servingsValue_one": "{{count}} serving",
+            "servingsValue_other": "{{count}} servings",
+            "servingsAdjust": "Adjust servings",
+            "prepTime": "Prep",
+            "cookingTime": "Cooking",
+            "waitingTime": "Waiting",
+            "timeValue": "{{time}} mins",
+            "effectiveTime": "Active Time",
+            "effectiveTimeValue": "{{time}} mins",
+            "totalTime": "Total Time",
+            "totalTimeValue": "{{time}} mins"
         },
         "ingredientsTab": {
             "title": "Ingredients",
@@ -157,10 +244,24 @@
         },
         "stepsTab": {
             "title": "Steps",
-            "empty": "No steps added yet."
+            "empty": "No steps added yet.",
+            "notTranslated": "This step isn't translated to {{language}} yet.",
+            "translateStep": "Translate now"
         }
 
+    },
+
+    "recipeAddTranslation": {
+        "stepLabels": {
+            "step1": "Basic information",
+            "step2": "Steps"
+        },
+        "reference": "Original text ({{language}}):",
+        "errors": {
+            "unsupportedLocale": "Unsupported language.",
+            "alreadyTranslated": "This recipe already has a translation for that language.",
+            "stepDescriptionRequired": "This step's instruction is required."
+        }
     }
 
-    
 }

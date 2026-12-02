@@ -1,0 +1,98 @@
+{
+    "account": {
+        "loading": "Cargando los datos de la cuenta...",
+        "error": "No se han podido cargar los datos de tu cuenta.",
+        "notAvailable": "No disponible",
+        "edit": "Editar",
+        "info": {
+            "title": "Información de la cuenta",
+            "username": "Usuario",
+            "email": "Correo electrónico",
+            "created": "Fecha de alta",
+            "changeEmail": "Cambiar email"
+        },
+        "personal": {
+            "title": "Información personal",
+            "name": "Nombre",
+            "surname": "Apellidos"
+        },
+        "security": {
+            "title": "Seguridad",
+            "password": "Contraseña",
+            "changePassword": "Cambiar contraseña"
+        },
+        "preferences": {
+            "title": "Preferencias",
+            "language": "Idioma",
+            "noLanguage": "Sin preferencia"
+        },
+        "danger": {
+            "title": "Zona peligrosa",
+            "deleteTitle": "Eliminar la cuenta",
+            "deleteText": "Se borrarán para siempre tu cuenta, tus recetas y tus bibliotecas. No se puede deshacer.",
+            "deleteButton": "Eliminar cuenta"
+        },
+        "modals": {
+            "save": "Guardar",
+            "currentPassword": "Contraseña actual",
+            "personal": {
+                "title": "Editar datos personales"
+            },
+            "email": {
+                "title": "Cambiar email",
+                "newEmail": "Nuevo correo electrónico",
+                "passwordHint": "Por seguridad, confirma el cambio con tu contraseña."
+            },
+            "password": {
+                "title": "Cambiar contraseña",
+                "submit": "Cambiar contraseña",
+                "newPassword": "Nueva contraseña",
+                "confirmPassword": "Repite la nueva contraseña",
+                "rule": "Mínimo 8 caracteres, con letras y números (sin símbolos).",
+                "mismatch": "Las contraseñas no coinciden.",
+                "success": "Contraseña cambiada. Por seguridad, se han cerrado tus sesiones en otros dispositivos; en este sigues dentro."
+            },
+            "preferences": {
+                "title": "Preferencias",
+                "hint": "Se guarda en tu cuenta y se aplica cada vez que inicias sesión. El selector de idioma de la barra superior solo cambia este navegador."
+            },
+            "delete": {
+                "title": "Eliminar la cuenta",
+                "warning": "Se borrarán para siempre tu cuenta, tus recetas y tus bibliotecas (también de las bibliotecas de otros usuarios). No se puede deshacer.",
+                "usernameLabel": "Para confirmar, escribe tu usuario:",
+                "usernameMismatch": "El usuario no coincide."
+            }
+        },
+        "errors": {
+            "generic": "No se han podido guardar los cambios. Inténtalo de nuevo.",
+            "VALIDATION": {
+                "REQUIRED_FIELD": "Este campo es obligatorio.",
+                "FIELD_TOO_LONG": "Máximo {{maxLength}} caracteres.",
+                "INVALID_EMAIL_FORMAT": "El correo electrónico no es válido.",
+                "INVALID_PASSWORD_FORMAT": "Mínimo 8 caracteres, con letras y números (sin símbolos).",
+                "UNSUPPORTED_LOCALE": "Idioma no disponible."
+            },
+            "ACCOUNT": {
+                "EMAIL_ALREADY_EXISTS": "Ese correo ya está en uso en otra cuenta.",
+                "WRONG_PASSWORD": "La contraseña no es correcta.",
+                "SAME_PASSWORD": "La nueva contraseña debe ser distinta de la actual."
+            }
+        }
+    },
+    "userProfile": {
+        "publicLibraries_one": "{{count}} biblioteca pública",
+        "publicLibraries_other": "{{count}} bibliotecas públicas",
+        "loading": "Cargando bibliotecas...",
+        "ownHint": "Así ven tu perfil los demás usuarios. Tus bibliotecas privadas están en",
+        "ownHintLink": "Mis bibliotecas",
+        "accountSettings": "Configuración de la cuenta",
+        "empty": {
+            "title": "Sin bibliotecas públicas",
+            "subtitle": "@{{username}} todavía no ha compartido ninguna biblioteca."
+        },
+        "notFound": {
+            "title": "Usuario no encontrado",
+            "subtitle": "No existe ningún usuario llamado @{{username}}."
+        }
+    }
+}

@@ -1,4 +1,4 @@
-import { required } from "../../validationHelpers";
+import { required } from "../../../../utils/validation/validationHelpers";
 
 const LOCALE_FIELD_NAME = 'entitites.recipe.labels.locale';
 

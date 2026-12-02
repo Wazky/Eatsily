@@ -1,4 +1,4 @@
-import AuthTabs from "../auth/common/AuthTabs";
+import AuthTabs from "./common/AuthTabs";
 
 export default function AuthLayout({ authType, children }) {
 

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import CatalogService from "../../services/catalog/CatalogService";
+import CatalogService from "../services/CatalogService";
 
 const DEBOUNCE_DELAY = 300; // ms
 
-export default function useIngredientSearch() {
+export default function useIngredientSearch(locale = null) {
     const [ingredients, setIngredients] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
@@ -28,7 +28,7 @@ export default function useIngredientSearch() {
             setLoading(true);
             setError(null);
             try {
-                const result = await CatalogService.searchIngredients(term.trim());
+                const result = await CatalogService.searchIngredients(term.trim(), locale);
 
                 if (result.success) {
                     setIngredients(result.data);
@@ -43,7 +43,7 @@ export default function useIngredientSearch() {
         }, DEBOUNCE_DELAY);
 
         return () => clearTimeout(timer);
-    }, [term]);
+    }, [term, locale]);
 
     return {
         ingredients,

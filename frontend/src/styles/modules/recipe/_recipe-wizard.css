@@ -142,6 +142,7 @@
 }
 
 .aa-label {
+    display: block;
     font-size: 13px;
     font-weight: 500;
     color: var(--text-500);
@@ -178,81 +179,556 @@
     font-size: 12px;
 }
 
-/* ── Ingredient rows ──────────────────────────────────────────────────────── */
+/* ── Difficulty group ─────────────────────────────────────────────────────── */
 
-.ingredient-row {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.5fr auto;
-    gap: 8px;
-    align-items: center;
-    margin-bottom: 8px;
-}
-
-.ingredient-row--header {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1.5fr auto;
-    gap: 8px;
-    margin-bottom: 4px;
-}
-
-/* ── Step rows ────────────────────────────────────────────────────────────── */
-
-.step-row {
+.difficulty-group {
     display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    margin-bottom: 12px;
-    padding: 12px;
-    background: transparent;
-    border-radius: 8px;
-    
 }
 
-.step-row__number {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--primary-500);
-    color: var(--text-500);    
-    font-size: 16px;
-    font-weight: bold;
+.difficulty-btn {
+    flex: 1;
+    height: 40px;
+    padding: 0 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    border-radius: 0;
+    border: 2px solid var(--text-500);
+    background: var(--text-500);
+    color: var(--primary-500);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+    margin-left: -1px;
+}
+
+.difficulty-btn:first-child {
+    margin-left: 0;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.difficulty-btn:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.difficulty-btn:hover { position: relative; z-index: 1; }
+
+.difficulty-btn.is-active {
+    position: relative;
+    z-index: 2;
+}
+
+.difficulty-btn--none.is-active   { background: var(--gray-700); color: var(--gray-100); }
+.difficulty-btn--easy.is-active   { background: #2d6a4f; color: #d8f3e3; }
+.difficulty-btn--medium.is-active { background: #b5850a; color: #fff8e1; }
+.difficulty-btn--hard.is-active   { background: #a31c23; color: #fde8e9; }
+
+/* ── Servings stepper ─────────────────────────────────────────────────────── */
+
+.servings-stepper {
+    display: flex;
+    align-items: stretch;
+    height: 40px;
+}
+
+.servings-stepper__btn {
+    flex: 0 0 auto;
+    width: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-500);
+    border: 1px solid var(--primary-200);
+    color: var(--text-500);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.servings-stepper__btn:hover { background: var(--primary-600); }
+
+.servings-stepper__btn:first-child {
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+    border-right: none;
+}
+
+.servings-stepper__btn:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border-left: none;
+}
+
+.servings-stepper .servings-stepper__input {
+    flex: 1;
+    width: 0;
+    text-align: center;
+    border-radius: 0;
+    -moz-appearance: textfield;
+}
+
+.servings-stepper__input::-webkit-outer-spin-button,
+.servings-stepper__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* ── Ingredient columns (form left / allergens + list right) ─────────────── */
+
+.ingredient-columns {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.ingredient-columns__side {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ingredient-columns__list {
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.ingredient-columns__list .ingredient-list {
+    grid-template-columns: 1fr;
+    padding: 0;
+}
+
+.ingredient-columns__empty {
+    font-size: 13px;
+    color: var(--text-400);
+    font-style: italic;
+    text-align: center;
+    padding: 2rem 0;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .ingredient-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .ingredient-columns__list {
+        max-height: none;
+    }
+}
+
+/* ── Ingredient form (add / edit) ─────────────────────────────────────────── */
+
+.ingredient-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 1rem;
+}
+
+.ingredient-form .aa-input,
+.ingredient-form .form-control,
+.ingredient-form .form-select {
+    height: 46px;
+    font-size: 14.5px;
+}
+
+.ingredient-form__row {
+    display: flex;
+    gap: 12px;
+}
+
+.ingredient-form__quantity,
+.ingredient-form__unit {
+    flex: 1;
+    min-width: 0;
+}
+
+.ingredient-form__actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn.ingredient-form__submit {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+}
+
+/* ── Allergen preview ──────────────────────────────────────────────────── */
+
+.ingredient-allergen-preview {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--text-300);
+    border: 1px solid var(--primary-100);
+    border-radius: 10px;
+}
+
+.ingredient-allergen-preview__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary-600);
+}
+
+.ingredient-allergen-preview__empty {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--primary-400);
+}
+
+/* ── Ingredient list (wizard: clickable to edit) ──────────────────────────── */
+
+.ingredient-list--wizard {
+    margin-bottom: 1rem;
+}
+
+.ingredient-list--wizard .ingredient-list__item {
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ingredient-list--wizard .ingredient-list__item:hover {
+    border-color: var(--primary-300);
+}
+
+.ingredient-list--wizard .ingredient-list__item--editing {
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 1px var(--primary-500);
+}
+
+.wizard-list__delete-btn {
+    display: none;
+    background: transparent;
+    border-color: var(--primary-500);
+    color: var(--primary-500);
+}
+
+.wizard-list__delete-btn:hover {
+    background: var(--primary-200);
+}
+
+.ingredient-list--wizard .ingredient-list__item:hover .wizard-list__delete-btn,
+.ingredient-list--wizard .ingredient-list__item--editing .wizard-list__delete-btn,
+.step-list--wizard .step-list__item:hover .wizard-list__delete-btn,
+.step-list--wizard .step-list__item--editing .wizard-list__delete-btn {
+    display: inline-flex;
+}
+
+/* ── Step columns (form left / list right) ───────────────────────────────── */
+
+.step-columns {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.step-columns__list {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.step-columns__empty {
+    font-size: 13px;
+    color: var(--text-400);
+    font-style: italic;
+    text-align: center;
+    padding: 2rem 0;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .step-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .step-columns__list {
+        max-height: none;
+    }
+}
+
+/* ── Image upload field (shared: cover + step images) ────────────────────── */
+
+.image-upload-field__dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 110px;
+    border: 1.5px dashed var(--primary-200);
+    border-radius: 10px;
+    background: var(--text-300);
+    color: var(--primary-400);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.image-upload-field__dropzone:hover {
+    border-color: var(--primary-400);
+    background: var(--primary-50);
+}
+
+.image-upload-field__dropzone.is-uploading {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.image-upload-field__dropzone i {
+    font-size: 18px;
+}
+
+.image-upload-field__preview {
+    position: relative;
+    width: 100%;
+    height: 110px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.image-upload-field__preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-upload-field__remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+.image-upload-field__error {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--secondary-500);
+}
+
+/* ── Step form (add / edit) ──────────────────────────────────────────────── */
+
+.step-form {
+    margin-bottom: 1rem;
+}
+
+.step-form__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.step-form__type {
+    flex: 1 1 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.step-form__duration {
+    flex: 1;
+    max-width: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.step-form__duration .form-control,
+.step-form__duration .input-group-text {
+    height: 40px;
+}
+
+.step-form__duration-error {
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--secondary-500);
+}
+
+.step-form__actions {
+    display: flex;
+    gap: 8px;
+    height: 40px;
+    align-items: center;
+    flex: 1;
+}
+
+.btn.step-form__submit {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+}
+
+/* ── Step type group (segmented, like difficulty) ────────────────────────── */
+
+.step-type-group {
+    display: flex;
+}
+
+.step-type-btn {
+    flex: 1;
+    height: 40px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    border: 2px solid var(--text-500);
+    background: var(--text-500);
+    color: var(--primary-500);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+    margin-left: -1px;
+}
+
+.step-type-btn:first-child {
+    margin-left: 0;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.step-type-btn:last-child {
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+.step-type-btn:hover { position: relative; z-index: 1; }
+
+.step-type-btn.is-active {
+    position: relative;
+    z-index: 2;
+}
+
+.step-type-btn--preparation.is-active { background: var(--background-500); color: var(--text-500); }
+.step-type-btn--cooking.is-active     { background: var(--secondary-500); color: var(--text-500); }
+.step-type-btn--wait.is-active        { background: var(--primary-500); color: var(--text-500); }
+
+/* ── Add-translation wizard (reference text alongside each field) ───────────── */
+
+.translate-reference {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--text-400);
+    line-height: 1.4;
+}
+
+.translate-reference__label {
+    display: block;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    color: var(--text-300);
+    margin-bottom: 2px;
+}
+
+.translate-reference__text {
+    display: block;
+}
+
+.translate-reference__text--title {
+    font-weight: 600;
+    color: var(--text-500);
+}
+
+.step-list--wizard .translate-step-item {
+    cursor: default;
+}
+
+.translate-step-item__content .translate-reference {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--primary-100);
+    /* This block sits on the light step-list card (var(--text-300) bg), unlike the
+       basic-info reference which sits on the dark wizard-card -- needs dark text here. */
+    color: var(--primary-500);
+}
+
+.translate-step-item__content .translate-reference__label {
+    color: var(--primary-400);
+}
+
+.translate-step-item__content .translate-reference__text--title {
+    color: var(--primary-600);
+}
+
+/* ── Step list (wizard: clickable to edit) ───────────────────────────────── */
+
+.step-list--wizard {
+    margin: 0;
+    padding: 0;
+    gap: 12px;
+}
+
+.step-list--wizard .step-list__item {
+    cursor: pointer;
+    padding: 12px 14px;
+    background: var(--text-300);
+    border: 1px solid var(--primary-100);
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(61,64,91,0.06);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.step-list--wizard .step-list__item:hover {
+    border-color: var(--primary-300);
+}
+
+.step-list--wizard .step-list__item--editing {
+    border-color: var(--secondary-500);
+    box-shadow: 0 0 0 1px var(--secondary-500);
+}
+
+.step-list--wizard .step-list__item--untranslated {
+    background: var(--warning-light);
+    border-style: dashed;
+    border-left-style: solid;
+}
+
+.step-list--wizard .step-list__item--untranslated:hover {
+    border-color: var(--warning);
+}
+
+.step-list__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-top: 6px;
 }
 
-.step-row__fields {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+.step-list__type-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
 }
 
-/* ── Add button ───────────────────────────────────────────────────────────── */
+.step-list__type-badge--preparation { background: var(--background-500); color: var(--text-500); }
+.step-list__type-badge--cooking     { background: var(--secondary-500); color: var(--text-500); }
+.step-list__type-badge--wait        { background: var(--primary-500); color: var(--text-500); }
 
-.wizard-add-btn {
-    width: 100%;
-    background: transparent;
-    border: 1.5px dashed var(--text-500);
-    border-radius: 8px;
-    padding: 10px;
-    font-size: 13px;
-    color: var(--text-500);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 8px;
-    transition: all 0.15s ease;
-}
-
-.wizard-add-btn:hover {
-    background: var(--text-500);
-    border-color: var(--accent-500);
-    color: var(--primary-500);
+.step-list__duration {
+    font-size: 12px;
+    color: var(--primary-400);
 }
 
 /* ── Publish options ──────────────────────────────────────────────────────── */

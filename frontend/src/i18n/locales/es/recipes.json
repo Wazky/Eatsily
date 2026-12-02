@@ -1,3 +1,267 @@
 {
-    
+    "recipeLabels": {
+        "title": "Título",
+        "description": "Descripción",
+        "image": "Imagen de portada",
+        "difficulty": {
+            "label": "Dificultad",
+            "none": "N/D",
+            "easy": "Fácil",
+            "medium": "Media",
+            "hard": "Difícil"
+        },
+        "servings": "Raciones",
+        "privacy": {
+            "label": "Privacidad",
+            "public": "Pública",
+            "private": "Privada"
+        },
+        "lunchbox": "Para llevar",
+        "ingredients": "Ingredientes",
+        "steps": "Pasos"
+    },
+
+    "ingredientLabels": {
+        "name": "Ingrediente",
+        "quantity": "Cantidad",
+        "unit": "Unidad",
+        "notes": "Notas"
+    },
+
+    "allergenLabels": {
+        "title": "Alérgenos",
+        "preview": "Esta receta contendrá:",
+        "none": "Todavía no se ha añadido ningún alérgeno."
+    },
+
+    "stepLabels": {
+        "title": "Título del paso",
+        "instruction": "Instrucción",
+        "duration": "Duración",
+        "type": {
+            "label": "Tipo",
+            "preparation": "Preparación",
+            "cooking": "Cocción",
+            "wait": "Espera"
+        }
+    },
+
+    "createNewRecipe": "Crear nueva receta",
+
+    "recipeCreate": {
+        "locale": {
+            "title": "¿En qué idioma está tu receta?",
+            "subtitle": "Podrás añadir más idiomas después de crearla.",
+            "note": "El idioma seleccionado se aplicará al título, la descripción y los pasos de la receta.",
+            "create": "Crear en {{language}}"
+        },
+        "stepLabels": {
+            "step1": "Información básica",
+            "step2": "Ingredientes",
+            "step3": "Pasos",
+            "step4": "Publicar"
+        },
+        "wizard": {
+            "form": {
+                "placeholders": {
+                    "title": "Introduce el título de la receta",
+                    "description": "Introduce la descripción de la receta",
+                    "ingredientName": "Introduce el nombre del ingrediente",
+                    "unit": "Selecciona la unidad",
+                    "note": "Introduce una nota",
+                    "stepTitle": "Introduce el título del paso",
+                    "instruction": "Introduce la instrucción del paso"
+                },
+                "privacy": {
+                    "public": {
+                        "title": "Pública - todo el mundo puede ver esta receta",
+                        "desc": "¡Comparte tu receta con la comunidad y recibe comentarios!"
+                    },
+                    "private": {
+                        "title": "Privada - solo tú puedes ver esta receta",
+                        "desc": "Guarda tu receta para ti y compártela solo con usuarios seleccionados."
+                    }
+                },
+                "lunchbox": {
+                    "title": "¿Es esta receta apta para llevar?",
+                    "desc": "Marca esta opción si tu receta está pensada para llevarse en un táper, ideal para comidas fuera de casa."
+                },
+                "errors": {
+                    "waitDuration": "Los pasos de espera requieren una duración mayor que 0",
+                    "imageUpload": "No se pudo subir la imagen. Comprueba el tipo de archivo (JPG, PNG, WEBP) y el tamaño (máx. 5MB).",
+                    "save": "Algo salió mal al guardar la receta. Inténtalo de nuevo."
+                },
+                "image": {
+                    "upload": "Subir imagen",
+                    "uploading": "Subiendo..."
+                },
+                "notTranslated": "Todavía no está traducido a este idioma — haz clic para añadir el texto."
+            },
+            "actions": {
+                "addIngredient": "Añadir ingrediente",
+                "addStep": "Añadir paso",
+                "remove": "Eliminar",
+                "removeImage": "Quitar imagen",
+                "save": "Guardar"
+            },
+            "nav": {
+                "previous": "Anterior",
+                "next": "Siguiente",
+                "stepOf": "Paso {{current}} de {{total}}",
+                "cancel": "Cancelar",
+                "submit": "Enviar",
+                "submitting": "Enviando...",
+                "saveDraft": "Guardar borrador",
+                "publish": "Publicar"
+            }
+        }
+    },
+
+    "recipeList": {
+        "foundRecipes": "{{count}} recetas encontradas",
+        "myRecipes": "Tus creaciones culinarias ({{count}})",
+        "loadingRecipes": "Cargando recetas...",
+        "loadingYourRecipes": "Cargando tus recetas...",
+
+        "search": {
+            "placeholder": "Buscar por título...",
+            "submit": "Buscar",
+            "clear": "Borrar búsqueda",
+            "language": "Idioma de la receta",
+            "filters": "Filtros",
+            "panel": {
+                "ingredients": "Contiene todos estos ingredientes",
+                "removeIngredient": "Quitar {{name}}",
+                "excludeAllergens": "Sin alérgenos",
+                "maxTime": "Tiempo total máx.",
+                "maxMinutes": "≤ {{count}} min",
+                "maxHours": "≤ {{count}} h",
+                "other": "Otros",
+                "clear": "Limpiar filtros"
+            }
+        },
+
+        "recipeGrid": {
+            "emptyGrid": {
+                "comunity": {
+                    "title": "Todavía no hay nada aquí",
+                    "subtitle": "La comunidad aún no ha compartido ninguna receta.",
+                    "subtitle2": "¡Sé el primero en compartir una receta!"
+                },
+                "search": {
+                    "title": "No se encontraron recetas",
+                    "subtitle": "Prueba a ajustar los filtros de búsqueda"
+                },
+                "myRecipes": {
+                    "title": "Todavía no tienes recetas personales",
+                    "subtitle": "Crea tu primera receta para empezar",
+                    "action": "Crear receta"
+                }
+            },
+            "recipeCard": {
+                "metadata": {
+                    "servings": "{{count}} raciones",
+                    "activeTime": "{{time}} min activos",
+                    "totalTime": "{{time}} min totales",
+                    "ingredients_one": "{{count}} ingrediente",
+                    "ingredients_other": "{{count}} ingredientes",
+                    "steps_one": "{{count}} paso",
+                    "steps_other": "{{count}} pasos"
+                },
+                "privacy": {
+                    "private": "Privada",
+                    "public": "Pública"
+                },
+                "actions": {
+                    "edit": "Editar",
+                    "makePrivate": "Hacer privada",
+                    "makePublic": "Hacer pública",
+                    "delete": "Eliminar"
+                }
+            }
+        }
+    },
+
+    "confirmations": {
+        "deleteRecipe": {
+            "title": "Eliminar receta",
+            "message": "¿Seguro que quieres eliminar esta receta? Esta acción no se puede deshacer.",
+            "confirmLabel": "Eliminar"
+        },
+        "makePublic": {
+            "title": "Hacer pública la receta",
+            "message": "Esta receta será visible para todo el mundo. ¿Continuar?",
+            "confirmLabel": "Hacer pública"
+        },
+        "makePrivate": {
+            "title": "Hacer privada la receta",
+            "message": "Esta receta solo será visible para ti. ¿Continuar?",
+            "confirmLabel": "Hacer privada"
+        },
+        "changeLocale": {
+            "title": "Cambiar idioma de la receta",
+            "message": "Cambiar el idioma ahora borrará el título, la descripción, los ingredientes y los pasos que hayas introducido hasta el momento. ¿Continuar?",
+            "confirmLabel": "Cambiar idioma"
+        },
+        "stepsAffectOtherLocales": {
+            "title": "Esto afecta a otros idiomas",
+            "message": "Los pasos son compartidos por todos los idiomas de esta receta. Añadir o quitar un paso hará que quede sin traducir en los demás idiomas de la receta hasta que los edites también. ¿Continuar?",
+            "confirmLabel": "Guardar de todos modos"
+        }
+    },
+
+    "recipeDetail": {
+        "backButton": "Volver",
+        "actions": {
+            "edit": "Editar receta",
+            "delete": "Eliminar receta",
+            "makePrivate": "Hacer privada",
+            "makePublic": "Hacer pública",
+            "addLanguage": "Añadir idioma",
+            "changeLanguage": "Cambiar idioma"
+        },
+        "toggleVisibilityError": "Algo salió mal al actualizar la visibilidad de la receta. Inténtalo de nuevo.",
+        "deleteError": "Algo salió mal al eliminar la receta. Inténtalo de nuevo.",
+        "noDescription": "No se ha añadido descripción para esta receta.",
+        "metadata": {
+            "servings": "Raciones:  ",
+            "servingsValue_one": "{{count}} ración",
+            "servingsValue_other": "{{count}} raciones",
+            "servingsAdjust": "Ajustar raciones",
+            "prepTime": "Preparación",
+            "cookingTime": "Cocción",
+            "waitingTime": "Espera",
+            "timeValue": "{{time}} min",
+            "effectiveTime": "Tiempo activo",
+            "effectiveTimeValue": "{{time}} min",
+            "totalTime": "Tiempo total",
+            "totalTimeValue": "{{time}} min"
+        },
+        "ingredientsTab": {
+            "title": "Ingredientes",
+            "empty": "Todavía no se han añadido ingredientes.",
+            "notes": "Notas: "
+        },
+        "stepsTab": {
+            "title": "Pasos",
+            "empty": "Todavía no se han añadido pasos.",
+            "notTranslated": "Este paso todavía no está traducido al {{language}}.",
+            "translateStep": "Traducir ahora"
+        }
+
+    },
+
+    "recipeAddTranslation": {
+        "stepLabels": {
+            "step1": "Información básica",
+            "step2": "Pasos"
+        },
+        "reference": "Texto original ({{language}}):",
+        "errors": {
+            "unsupportedLocale": "Idioma no soportado.",
+            "alreadyTranslated": "Esta receta ya tiene una traducción para ese idioma.",
+            "stepDescriptionRequired": "La instrucción de este paso es obligatoria."
+        }
+    }
+
 }

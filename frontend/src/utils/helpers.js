@@ -20,6 +20,12 @@ export const upperFirst = (str) => {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
+export const getTranslatedName = (translations, locale) => {
+    if (!translations) return '';
+
+    return translations.find(t => t.locale === locale)?.name ?? '';
+};
+
 export const formatDate = (dateObj) => {
     if (!dateObj) return 'No disponible';
     

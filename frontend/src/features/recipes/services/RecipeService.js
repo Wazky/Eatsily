@@ -1,5 +1,6 @@
-import $, { url } from '../api/ApiConfig';
-import { ENDPOINTS } from '../api/endpoints';
+import $, { url } from '../../../services/api/ApiConfig';
+import { ENDPOINTS } from '../../../services/api/endpoints';
+import { toRecipeQuery } from '../utils/recipeFilters';
 
 class RecipeService {
 
@@ -14,7 +15,6 @@ class RecipeService {
                 data: params                
             });
 
-            console.log('Fetched recipe data:', response);
             return {
                 success: true,
                 data: response
@@ -30,15 +30,14 @@ class RecipeService {
         }
     }
 
-    async listRecipes(locale = null) {
+    async listRecipes(filters = {}) {
         try {
-            const params = {};
-            if (locale) params.locale = locale;
-
             const response = await $.ajax({
                 url: url(ENDPOINTS.RECIPES.BASE),
                 method: 'GET',
-                data: params
+                data: toRecipeQuery(filters),
+                // Send arrays as repeated params (ingredient=3&ingredient=8); Jersey does not understand ingredient[]=3
+                traditional: true
             });
 
             return {
@@ -79,7 +78,6 @@ class RecipeService {
     }
 
     async createRecipe(recipeData) {
-        console.log('Creating recipe with data:', recipeData);
         try {
             const response = await $.ajax({
                 url: url(ENDPOINTS.RECIPES.BASE),
@@ -114,6 +112,135 @@ class RecipeService {
                 data: response
             };
         
+        } catch (error) {
+            return {
+                success: false,
+                error: error.responseJSON
+            };
+        }
+    }
+
+    async updateRecipe(recipeId, recipeData) {
+        try {
+            const response = await $.ajax({
+                url: url(ENDPOINTS.RECIPES.BY_ID(recipeId)),
+                method: 'PUT',
+                data: JSON.stringify(recipeData)
+            });
+
+            return {
+                success: true,
+                data: response
+            };
+
+        } catch (error) {
+            return {
+                success: false,
+                error: error.responseJSON
+            };
+        }
+    }
+
+    async addRecipeTranslation(recipeId, payload) {
+        try {
+            const response = await $.ajax({
+                url: url(ENDPOINTS.RECIPES.TRANSLATIONS(recipeId)),
+                method: 'POST',
+                data: JSON.stringify(payload)
+            });
+
+            return {
+                success: true,
+                data: response
+            }
+            
+        } catch (error) {
+            return {
+                success: false,
+                error: error.responseJSON
+            }
+        }
+    }
+
+    async updateRecipeTranslation(recipeId, locale, payload) {
+        try {
+            const response = await $.ajax({
+                url: url(ENDPOINTS.RECIPES.TRANSLATION(recipeId, locale)),
+                method: 'PUT',
+                data: JSON.stringify(payload)
+            });
+
+            return {
+                success: true,
+                data: response
+            };
+
+        } catch (error) {
+            return {
+                success: false,
+                error: error.responseJSON
+            };
+        }
+    }
+
+    async addRecipeStep(recipeId, stepPayload) {
+        try {
+            const response = await $.ajax({
+                url: url(ENDPOINTS.RECIPES.STEPS(recipeId)),
+                method: 'POST',
+                data: JSON.stringify(stepPayload)
+            });
+
+            return {
+                success: true,
+                data: response
+            };
+
+        } catch (error) {
+            return {
+                success: false,
+                error: error.responseJSON
+            };
+        }
+    }
+
+    async updateRecipeStep(recipeId, stepId, payload) {
+        try {
+            const response = await $.ajax({
+                url: url(ENDPOINTS.RECIPES.STEP_BY_ID(recipeId, stepId)),
+                method: 'PUT',
+                data: JSON.stringify(payload)
+            });
+
+            return {
+                success: true,
+                data: response
+            };
+
+        } catch (error) {
+            return {
+                success: false,
+                error: error.responseJSON
+            };
+        }
+    }
+
+    async deleteRecipeStep(recipeId, stepId, locale = null) {
+        try {
+            const params = {};
+            if (locale) params.locale = locale;
+
+            const response = await $.ajax({
+                url: url(ENDPOINTS.RECIPES.STEP_BY_ID(recipeId, stepId)),
+                method: 'DELETE',
+                data: params
+            });
+
+            return {
+                success: true,
+                data: response
+            };
+
         } catch (error) {
             return {
                 success: false,

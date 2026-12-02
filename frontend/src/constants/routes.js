@@ -26,5 +26,10 @@ export const ROUTES = {
     RECIPE_DETAIL: "/recipes/:id",
     RECIPE_CREATE: "/recipes/new",
     RECIPE_EDIT: "/recipes/:id/edit",
-    
+    RECIPE_ADD_TRANSLATION: "/recipes/:id/translate",
+
+    // Library routes
+    LIBRARIES: "/libraries",
+    LIBRARY_DETAIL: "/libraries/:id",
+
 }

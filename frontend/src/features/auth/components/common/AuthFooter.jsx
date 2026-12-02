@@ -1,10 +1,11 @@
-import { Link } from "react-router-dom";
-import { ROUTES } from "../../../constants/routes";
-import LanguageSwitcher from "../../common/LanguageSwitcher";
+import { Link, useLocation } from "react-router-dom";
+import { ROUTES } from "../../../../constants/routes";
+import LanguageSwitcher from "../../../../shared/components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
 export default function AuthFooter({ authType }) {
     const { t } = useTranslation("auth");
+    const location = useLocation();
 
     const content = {
         register: {
@@ -25,7 +26,8 @@ export default function AuthFooter({ authType }) {
             {content[authType].message}
             <Link 
                 to={content[authType].linkTo}
-                className="text-decoration-none txt-secondary-important hover-bright-text ms-2"    
+                state={location.state}
+                className="text-decoration-none aa-txt-secondary-important hover-bright-text ms-2"
             >
                 {content[authType].linkText}
             </Link>

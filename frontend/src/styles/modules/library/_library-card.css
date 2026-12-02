@@ -1,0 +1,159 @@
+/* ==========================================================================
+ * LIBRARY ICON (coloured square with the library icon)
+ * ========================================================================== */
+
+.library-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: var(--text-500);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.library-icon--sm {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.library-icon--md {
+    width: 64px;
+    height: 64px;
+    font-size: 28px;
+}
+
+.library-icon--lg {
+    width: 72px;
+    height: 72px;
+    font-size: 32px;
+    border-radius: 14px;
+}
+
+/* ==========================================================================
+ * LIBRARY CARD (compact, horizontal)
+ * ========================================================================== */
+
+.library-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 40px 12px 12px;
+    background: var(--text-500);
+    border: 2px solid var(--text-500);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.library-card:hover {
+    border-color: var(--secondary-400);
+    transform: translateY(-2px);
+}
+
+.library-card__body {
+    min-width: 0;
+    flex: 1;
+}
+
+.library-card__name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary-500);
+    margin: 0 0 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.library-card__description {
+    font-size: 13px;
+    color: var(--primary-400);
+    margin: 0 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.library-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--primary-400);
+}
+
+.library-card__private {
+    color: #000000;
+    font-size: 14px;
+}
+
+.library-card__menu {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+}
+
+.library-card .kebab-menu__trigger {
+    color: var(--primary-500);
+}
+
+.library-card .kebab-menu__trigger:hover {
+    background: var(--primary-200);
+}
+
+/* ==========================================================================
+ * LIBRARY GRID
+ * ========================================================================== */
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    padding: 1rem 0;
+}
+
+.library-grid__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 3rem 2rem;
+    text-align: center;
+    border-radius: 20px;
+    background: var(--accent-500);
+    border: 0.5px solid var(--text-500);
+}
+
+.library-grid__empty-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--text-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.library-grid__empty-icon i {
+    font-size: 24px;
+    color: var(--accent-500);
+}
+
+.library-grid__empty-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-500);
+    margin: 0;
+}
+
+.library-grid__empty-sub {
+    font-size: 16px;
+    color: var(--text-500);
+    margin: 0;
+    line-height: 1.5;
+}

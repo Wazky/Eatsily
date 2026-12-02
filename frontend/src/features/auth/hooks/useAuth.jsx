@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
-import tokenManager from '../../services/auth/tokenManager';
-import authService from '../../services/auth/AuthService';
+import tokenManager from '../services/tokenManager';
+import authService from '../services/AuthService';
+import { setAppLanguage } from '../../../utils/i18n';
 
 export default function useAuth() {
     const [user, setUser] = useState(null);
@@ -88,6 +89,9 @@ export default function useAuth() {
 
             // Handle successful login
             if (result.success) {
+                if (result.data.user?.preferredLocale) {
+                    setAppLanguage(result.data.user.preferredLocale);
+                }
                 setUser(result.data.user);
                 setIsAuthenticated(true);
                 return { success: true };
@@ -187,8 +191,30 @@ export default function useAuth() {
         setError(null);
     }, []);
 
+    /**
+     * End the session locally without calling the API
+     * (e.g. after deleting the account, when the user no longer exists)
+     */
+    const clearSession = useCallback(() => {
+        tokenManager.clearAuthData();
+        clearAuthStates();
+    }, [clearAuthStates]);
+
     const clearError = useCallback(() => {
         setError(null);
+    }, []);
+
+    /**
+     * Merge changes into the logged-in user (state and localStorage),
+     * e.g. after editing the email in the account settings
+     */
+    const updateUserData = useCallback((changes) => {
+        setUser(prev => {
+            if (!prev) return prev;
+            const updated = { ...prev, ...changes };
+            tokenManager.setUserData(updated);
+            return updated;
+        });
     }, []);
 
     return {
@@ -200,7 +226,9 @@ export default function useAuth() {
         login,
         register,
         logout,
-        clearError
+        clearError,
+        updateUserData,
+        clearSession
     };
 
 }

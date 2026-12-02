@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../../constants/routes";
+import { useLocation, useNavigate } from "react-router-dom";
+import { ROUTES } from "../../../../constants/routes";
+import { recipeDetailPath } from "../../utils/recipePaths";
 import RecipeCard from "./RecipeCard";
 
 /**
@@ -12,14 +13,17 @@ import RecipeCard from "./RecipeCard";
  * @param {Function} onDelete - Callback function to handle recipe deletion (optional).
  * @param {Function} onToggleVisibility - Callback function to handle toggling recipe visibility (optional).
  * @param {string} emptyState - Type of empty state to show when there are no recipes (default: 'search').
+ * @param {string} locale - Locale to open the recipe detail in (optional).
  * @returns {JSX.Element} The rendered recipe grid or empty state.
  */
-export default function RecipeGrid({ 
-    recipes, 
+export default function RecipeGrid({
+    recipes,
     getActions,
-    emptyState = 'search'
+    emptyState = 'search',
+    locale
 }) {
     const navigate = useNavigate();
+    const location = useLocation();
 
     if (!recipes || recipes.length === 0) {
         return <EmptyState type={emptyState} />;
@@ -31,7 +35,9 @@ export default function RecipeGrid({
             <RecipeCard 
                 key={recipe.id}
                 recipe={recipe} 
-                onCardClick={() => { navigate(ROUTES.RECIPE_DETAIL.replace(':id', recipe.id)); }}
+                onCardClick={() => navigate(recipeDetailPath(recipe.id, locale), {
+                    state: { from: `${location.pathname}${location.search}` }
+                })}
                 actions={getActions ? getActions(recipe) : []}
             />
         ))}

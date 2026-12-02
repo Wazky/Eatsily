@@ -1,5 +1,5 @@
-import $, { url } from '../api/ApiConfig';
-import { ENDPOINTS } from '../api/endpoints';
+import $, { url } from '../../../services/api/ApiConfig';
+import { ENDPOINTS } from '../../../services/api/endpoints';
 import tokenManager from './tokenManager';
 
 class AuthService {

@@ -1,14 +1,16 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { ROUTES } from "../../constants/routes";
-import WizardStepper from "../../components/common/wizard/WizardStepper";
-import Step0Locale from "../../components/recipe/create/Step0Locale";
-import Step1BasicInfo from "../../components/recipe/create/Step1BasicInfo";
-import Step2Ingredients from "../../components/recipe/create/Step2Ingredients";
-import Step3Steps from "../../components/recipe/create/Step3Steps";
-import Step4Publish from "../../components/recipe/create/Step4Publish";
-import WizardNav from "../../components/common/wizard/WizardNav";
-import useCreateRecipe from "../../hooks/recipes/useCreateRecipe";
+import { ROUTES } from "../../../constants/routes";
+import WizardStepper from "../components/create/wizard/WizardStepper";
+import Step0Locale from "../components/create/Step0Locale";
+import Step1BasicInfo from "../components/create/Step1BasicInfo";
+import Step2Ingredients from "../components/create/Step2Ingredients";
+import Step3Steps from "../components/create/Step3Steps";
+import Step4Publish from "../components/create/Step4Publish";
+import WizardNav from "../components/create/wizard/WizardNav";
+import useCreateRecipe from "../hooks/useCreateRecipe";
+import ConfirmModal from "../../../shared/components/ConfirmModal";
 
 const CREATE_RECIPE_STEP_LABELS = [
     "recipeCreate.stepLabels.step1",
@@ -26,25 +28,48 @@ export default function RecipeCreatePage() {
         wizardStep,
         totalSteps,
         isLocaleStep,
+        hasEnteredData,
         formData,
         errors,
-        ingredientFieldErrors,
+        ingredientDraft,
+        ingredientDraftErrors,
+        editingIngredientIndex,
         loading,
         submitError,
         updateField,
-        addIngredient,
-        updateIngredient,
+        updateIngredientDraft,
+        selectIngredientForEdit,
+        cancelIngredientEdit,
+        saveIngredientDraft,
         removeIngredient,
-        addStep,
-        updateStep,
+        registerIngredientAllergens,
+        previewAllergens,
+        stepDraft,
+        stepDraftErrors,
+        editingStepIndex,
+        updateStepDraft,
+        selectStepForEdit,
+        cancelStepEdit,
+        saveStepDraft,
         removeStep,
         nextStep,
         prevStep,
+        applyLocaleChange,
         submit
     } = useCreateRecipe();
 
     const stepProps = { formData, errors, updateField };
 
+    const [pendingLocale, setPendingLocale] = useState(null);
+
+    const handleSelectLocale = (newLocale) => {
+        if (newLocale === formData.locale) return;
+        if (hasEnteredData) {
+            setPendingLocale(newLocale);
+            return;
+        }
+        applyLocaleChange(newLocale);
+    };
 
     return (
     <div className="page-container">        
@@ -67,8 +92,8 @@ export default function RecipeCreatePage() {
                 {isLocaleStep && (
                     <Step0Locale
                         formData={formData}
-                        updateField={updateField}
-                    />                    
+                        onSelectLocale={handleSelectLocale}
+                    />
                 )}
 
                 {wizardStep === 1 && (
@@ -78,20 +103,31 @@ export default function RecipeCreatePage() {
                 {wizardStep === 2 && (
                     <Step2Ingredients
                         {...stepProps}
-                        ingredientFieldErrors={ingredientFieldErrors}
-                        addIngredient={addIngredient}
-                        updateIngredient={updateIngredient}
+                        ingredientDraft={ingredientDraft}
+                        ingredientDraftErrors={ingredientDraftErrors}
+                        editingIngredientIndex={editingIngredientIndex}
+                        updateIngredientDraft={updateIngredientDraft}
+                        selectIngredientForEdit={selectIngredientForEdit}
+                        cancelIngredientEdit={cancelIngredientEdit}
+                        saveIngredientDraft={saveIngredientDraft}
                         removeIngredient={removeIngredient}
+                        registerIngredientAllergens={registerIngredientAllergens}
+                        previewAllergens={previewAllergens}
                     />
                 )}
 
                 {wizardStep === 3 && (
                     <Step3Steps
                         {...stepProps}
-                        addStep={addStep}
-                        updateStep={updateStep}
+                        stepDraft={stepDraft}
+                        stepDraftErrors={stepDraftErrors}
+                        editingStepIndex={editingStepIndex}
+                        updateStepDraft={updateStepDraft}
+                        selectStepForEdit={selectStepForEdit}
+                        cancelStepEdit={cancelStepEdit}
+                        saveStepDraft={saveStepDraft}
                         removeStep={removeStep}
-                    />                
+                    />
                 )}
 
                 {wizardStep === 4 && (
@@ -101,11 +137,11 @@ export default function RecipeCreatePage() {
                 {submitError && (
                     <div className="aa-alert aa-alert-error mt-3">
                         <i className="bi bi-exclamation-circle"></i>
-                        {submitError}
+                        {t("recipeCreate.wizard.form.errors.save")}
                     </div>
                 )}
 
-                <WizardNav 
+                <WizardNav
                     currentStep={currentStep}
                     totalSteps={totalSteps}
                     onNext={nextStep}
@@ -118,6 +154,20 @@ export default function RecipeCreatePage() {
             </div>
 
         </div>
+
+        <ConfirmModal
+            open={pendingLocale !== null}
+            icon="bi-translate"
+            variant="warning"
+            title={t("confirmations.changeLocale.title")}
+            message={t("confirmations.changeLocale.message")}
+            confirmLabel={t("confirmations.changeLocale.confirmLabel")}
+            onConfirm={() => {
+                applyLocaleChange(pendingLocale);
+                setPendingLocale(null);
+            }}
+            onCancel={() => setPendingLocale(null)}
+        />
     </div>
     );
 }

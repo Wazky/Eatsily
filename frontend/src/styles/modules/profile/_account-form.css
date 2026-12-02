@@ -1,0 +1,125 @@
+/* ==========================================================================
+ * ACCOUNT FORM MODALS (/settings) — built on top of .aa-modal
+ * ========================================================================== */
+
+.account-form {
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-form__title {
+    padding: 2rem 2rem 0.5rem;
+}
+
+.account-form__body {
+    padding: 0.5rem 2rem 1.5rem;
+}
+
+.account-form__field {
+    margin-bottom: 1rem;
+}
+
+.account-form .aa-input {
+    background-color: var(--text-500);
+    border: 1px solid var(--primary-200);
+    border-radius: 6px;
+    color: var(--primary-500);
+    font-size: 14px;
+}
+
+.account-form .aa-input.is-invalid {
+    border: 2px solid var(--secondary-500);
+}
+
+.account-form__hint,
+.account-form__error {
+    margin: 4px 0 0;
+    font-size: 12px;
+}
+
+.account-form__hint {
+    color: var(--text-400);
+}
+
+.account-form__error {
+    color: var(--text-500);
+    font-weight: 600;
+}
+
+.account-form fieldset {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: none;
+}
+
+.account-form__choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.account-form__choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--primary-200);
+    border-radius: 6px;
+    background: var(--text-500);
+    color: var(--primary-500);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.account-form__choice input {
+    accent-color: var(--accent-500);
+}
+
+.account-form__choice.is-selected {
+    border: 2px solid var(--accent-500);
+    font-weight: 700;
+}
+
+.account-form__warning {
+    margin: 0 0 1rem;
+    padding: 10px 12px;
+    border-left: 4px solid var(--error);
+    border-radius: 6px;
+    background: var(--text-500);
+    color: var(--primary-500);
+    font-size: 14px;
+}
+
+.account-form__literal {
+    text-transform: none;
+    font-family: var(--bs-font-monospace);
+    font-weight: 700;
+}
+
+.account-form__success {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: var(--text-500);
+    color: var(--primary-500);
+    font-size: 14px;
+}
+
+.account-form__success i {
+    color: var(--accent-500);
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.account-form__error--submit {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--error);
+    font-size: 14px;
+    text-align: center;
+}

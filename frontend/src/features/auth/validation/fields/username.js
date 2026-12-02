@@ -1,4 +1,4 @@
-import { required, minLength, maxLength, alphanumericUnderscore } from "../../validationHelpers";
+import { required, minLength, maxLength, alphanumericUnderscore } from "../../../../utils/validation/validationHelpers";
 // == Username Validation ==
 
 // Username Constants for field name and validation parameters

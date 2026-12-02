@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ROUTES } from "../../../constants/routes";
-import useSidebarContext from "../../../context/SideBarContext";
+import useSidebarContext from "../../../context/SidebarContext";
 
 export default function SidebarHeader() {
 
@@ -26,10 +26,10 @@ export default function SidebarHeader() {
         </Link>
         
         <button 
-            className="sidebar-toggle btn-circle-large aa-btn-primary hover-bright" 
+            className="sidebar-toggle btn-circle-large aa-btn-primary aa-bg-primary hover-bright"
             onClick={() => setIsCollapsed(!isCollapsed)}>
-            
-            <i className={`bi bi-list txt-text-important`}></i>
+
+            <i className={`bi bi-list aa-txt-text-important`}></i>
         </button>
         
     </div>

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { setAppLanguage } from '../../utils/i18n';
 import esFlag from '../../assets/images/flags/es.png';
 import enFlag from '../../assets/images/flags/gb.png';
 import glFlag from '../../assets/images/flags/gl.png';
@@ -12,11 +13,6 @@ const languages = [
 export default function LanguageSwitcher({ textColorClass = "aa-txt-text" }) {
     const { t } = useTranslation("common");
     const { i18n } = useTranslation();
-    
-    const changeLanguage = (lng) => {
-        i18n.changeLanguage(lng);
-        localStorage.setItem('language', lng);
-    };
     
     return (
             <div className='dropdown m-2 hover-move-up rounded-3'>
@@ -32,7 +28,7 @@ export default function LanguageSwitcher({ textColorClass = "aa-txt-text" }) {
                     </span>
                     
                 </button>
-                <ul className="dropdown-menu dropdown-menu-end bg-text-important">
+                <ul className="dropdown-menu dropdown-menu-end aa-bg-text-important">
                     {languages.map(lang => (
                         <li key={lang.code}>
                             <button 
@@ -42,9 +38,9 @@ export default function LanguageSwitcher({ textColorClass = "aa-txt-text" }) {
                                     align-items-center                                           
                                     is-hoverable
                                     gap-2                                
-                                    ${i18n.language === lang.code ? "fw-bold bg-primary-important" : ""}
+                                    ${i18n.language === lang.code ? "fw-bold aa-bg-primary-important" : ""}
                                 `}
-                                onClick={() => changeLanguage(lang.code)}
+                                onClick={() => setAppLanguage(lang.code)}
                             >
                                 <img 
                                     src={lang.flag} 

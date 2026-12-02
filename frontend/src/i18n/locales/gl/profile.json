@@ -1,0 +1,98 @@
+{
+    "account": {
+        "loading": "Cargando os datos da conta...",
+        "error": "Non se puideron cargar os datos da túa conta.",
+        "notAvailable": "Non dispoñible",
+        "edit": "Editar",
+        "info": {
+            "title": "Información da conta",
+            "username": "Usuario",
+            "email": "Correo electrónico",
+            "created": "Data de alta",
+            "changeEmail": "Cambiar correo"
+        },
+        "personal": {
+            "title": "Información persoal",
+            "name": "Nome",
+            "surname": "Apelidos"
+        },
+        "security": {
+            "title": "Seguridade",
+            "password": "Contrasinal",
+            "changePassword": "Cambiar contrasinal"
+        },
+        "preferences": {
+            "title": "Preferencias",
+            "language": "Idioma",
+            "noLanguage": "Sen preferencia"
+        },
+        "danger": {
+            "title": "Zona perigosa",
+            "deleteTitle": "Eliminar a conta",
+            "deleteText": "Borraranse para sempre a túa conta, as túas receitas e as túas bibliotecas. Non se pode desfacer.",
+            "deleteButton": "Eliminar conta"
+        },
+        "modals": {
+            "save": "Gardar",
+            "currentPassword": "Contrasinal actual",
+            "personal": {
+                "title": "Editar datos persoais"
+            },
+            "email": {
+                "title": "Cambiar correo",
+                "newEmail": "Novo correo electrónico",
+                "passwordHint": "Por seguridade, confirma o cambio co teu contrasinal."
+            },
+            "password": {
+                "title": "Cambiar contrasinal",
+                "submit": "Cambiar contrasinal",
+                "newPassword": "Novo contrasinal",
+                "confirmPassword": "Repite o novo contrasinal",
+                "rule": "Mínimo 8 caracteres, con letras e números (sen símbolos).",
+                "mismatch": "Os contrasinais non coinciden.",
+                "success": "Contrasinal cambiado. Por seguridade, pecháronse as túas sesións noutros dispositivos; neste segues dentro."
+            },
+            "preferences": {
+                "title": "Preferencias",
+                "hint": "Gárdase na túa conta e aplícase cada vez que inicias sesión. O selector de idioma da barra superior só cambia este navegador."
+            },
+            "delete": {
+                "title": "Eliminar a conta",
+                "warning": "Borraranse para sempre a túa conta, as túas receitas e as túas bibliotecas (tamén das bibliotecas doutros usuarios). Non se pode desfacer.",
+                "usernameLabel": "Para confirmar, escribe o teu usuario:",
+                "usernameMismatch": "O usuario non coincide."
+            }
+        },
+        "errors": {
+            "generic": "Non se puideron gardar os cambios. Téntao de novo.",
+            "VALIDATION": {
+                "REQUIRED_FIELD": "Este campo é obrigatorio.",
+                "FIELD_TOO_LONG": "Máximo {{maxLength}} caracteres.",
+                "INVALID_EMAIL_FORMAT": "O correo electrónico non é válido.",
+                "INVALID_PASSWORD_FORMAT": "Mínimo 8 caracteres, con letras e números (sen símbolos).",
+                "UNSUPPORTED_LOCALE": "Idioma non dispoñible."
+            },
+            "ACCOUNT": {
+                "EMAIL_ALREADY_EXISTS": "Ese correo xa está en uso noutra conta.",
+                "WRONG_PASSWORD": "O contrasinal non é correcto.",
+                "SAME_PASSWORD": "O novo contrasinal debe ser distinto do actual."
+            }
+        }
+    },
+    "userProfile": {
+        "publicLibraries_one": "{{count}} biblioteca pública",
+        "publicLibraries_other": "{{count}} bibliotecas públicas",
+        "loading": "Cargando bibliotecas...",
+        "ownHint": "Así ven o teu perfil os demais usuarios. As túas bibliotecas privadas están en",
+        "ownHintLink": "As miñas bibliotecas",
+        "accountSettings": "Axustes da conta",
+        "empty": {
+            "title": "Sen bibliotecas públicas",
+            "subtitle": "@{{username}} aínda non compartiu ningunha biblioteca."
+        },
+        "notFound": {
+            "title": "Usuario non atopado",
+            "subtitle": "Non existe ningún usuario chamado @{{username}}."
+        }
+    }
+}

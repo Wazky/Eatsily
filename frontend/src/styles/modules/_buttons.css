@@ -46,6 +46,10 @@
 .btn.aa-danger:hover {
     background: #d32f2f;
 }
+.btn.aa-danger:disabled {
+    background: var(--error);
+    color: var(--error-light);
+}
 
 /* Outline button styles */
 
@@ -169,7 +173,7 @@
 .aa-btn-icon--accent:hover {
     background: var(--accent-500);
     color: var(--text-500);
-    border-color: var(--accent-500);
+    border-color: var(--text-500);
 }
 
 .aa-btn-icon--secondary:hover {

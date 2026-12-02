@@ -1,7 +1,7 @@
 import { Navigate, Outlet, useLocation, matchPath } from "react-router-dom";
-import useAuthContext from "../context/AuthContext";
+import useAuthContext from "../features/auth/context/AuthContext";
 import { ROUTES } from "../constants/routes";
-import MainLayout from "../components/layout/MainLayout";
+import MainLayout from "../shared/layout/MainLayout";
 
 const PAGES_TITLES = {
     [ROUTES.HOME]: "pages.home",
@@ -12,6 +12,10 @@ const PAGES_TITLES = {
     [ROUTES.RECIPE_DETAIL]: "pages.recipeDetail",
     [ROUTES.RECIPE_CREATE]: "pages.createRecipe",
     [ROUTES.RECIPE_EDIT]: "pages.editRecipe",
+    [ROUTES.RECIPE_ADD_TRANSLATION]: "pages.addTranslation",
+    [ROUTES.LIBRARIES]: "pages.libraries",
+    [ROUTES.LIBRARY_DETAIL]: "pages.libraryDetail",
+    [ROUTES.USER]: "pages.userProfile",
 }
 
 function getPageTittle(pathname) {
@@ -27,7 +31,6 @@ export default function ProtectedRoute() {
     const location = useLocation();
     const { isAuthenticated, isInitialized, loading } = useAuthContext();
 
-    console.log("Location:", location.pathname);
     const page = getPageTittle(location.pathname);
 
     if (loading || !isInitialized) {
@@ -41,7 +44,7 @@ export default function ProtectedRoute() {
     }
 
     if (!isAuthenticated) {
-        return <Navigate to={ROUTES.LOGIN} />;
+        return <Navigate to={ROUTES.LOGIN} state={{ from: location }} replace />;
     }
 
     return (

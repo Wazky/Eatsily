@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { validationMessage } from "../../../utils/helpers";
+import { validationMessage } from "../../../../utils/helpers";
 
 export default function AuthInputField({
     fieldName,

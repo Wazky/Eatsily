@@ -1,4 +1,4 @@
-import { minArrayLength, stepValid } from "../../validationHelpers";
+import { minArrayLength, stepValid } from "../../../../utils/validation/validationHelpers";
 
 const STEPS_FIELD_NAME = 'entities.recipe.labels.steps';
 const STEPS_MIN_COUNT = 1;

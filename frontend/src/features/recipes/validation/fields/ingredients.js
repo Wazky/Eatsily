@@ -1,4 +1,4 @@
-import { ingredientValid, minArrayLength } from "../../validationHelpers";
+import { ingredientValid, minArrayLength } from "../../../../utils/validation/validationHelpers";
 
 const INGREDIENTS_FIELD_NAME = 'entities.recipe.labels.ingredients';
 const INGREDIENTS_MIN_COUNT = 1;
